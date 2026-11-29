@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LẶNG — Hand-Poured Scented Candles | Hanoi</title>
+  <meta name="description" content="Nến thơm sáp dừa & đậu nành đổ tay thủ công tại Hà Nội. An toàn cho sức khỏe, không khói đen, lưu giữ khoảng lặng cho không gian sống." />
+<!-- Biểu tượng chữ L trên tab trình duyệt (Favicon) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231C1A18'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F6F2EB' font-family='Georgia, serif' font-size='38'%3EL%3C/text%3E%3C/svg%3E">
+
+<!-- Thẻ hiển thị ảnh bìa đẹp khi gửi link qua Zalo / Messenger / Facebook -->
+<meta property="og:title" content="LẶNG — Nến thơm thủ công sáp dừa & đậu nành" />
+<meta property="og:description" content="Một khoảng lặng dành riêng cho khứu giác. Đổ tay từng mẻ nhỏ tại Hà Nội, 100% sáp thực vật an toàn cho sức khỏe." />
+<!-- [SỬA TẠI ĐÂY]: Khi có ảnh thật, đổi thành https://langscent.com/images/hero.jpg -->
+<meta property="og:image" content="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=1200&q=80" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- MÀN HÌNH MỞ RÈM (CURTAIN PRELOADER) -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <span class="preloader-logo">LẶNG</span>
+      <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
+      <span class="preloader-percent" id="preloaderPercent">00%</span>
+    </div>
+  </div>
+
+  <!-- Lớp phủ hạt giấy & Quầng sáng ấm theo con trỏ -->
+  <div class="paper-grain"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ================= 1. THANH ĐIỀU HƯỚNG (HEADER) ================= -->
+  <header class="navbar" id="navbar">
+    <a href="#top" class="brand-logo smooth-link">LẶNG</a>
+
+    <nav class="nav-links">
+      <a href="#scents" class="nav-item smooth-link">MÙI HƯƠNG</a>
+      <a href="#safety" class="nav-item smooth-link">AN TOÀN & THỦ CÔNG</a>
+      <a href="#faq" class="nav-item smooth-link">HỎI ĐÁP</a>
+
+      <!-- NÚT CHUYỂN CHẾ ĐỘ THẮP NẾN (SÁNG / TỐI) -->
+      <button type="button" class="candle-toggle" id="candleToggle" aria-label="Thắp nến">
+        <span class="flame-dot"></span>
+        <span id="toggleText">THẮP NẾN</span>
+      </button>
+
+      <a href="#order" class="nav-cta smooth-link">ĐẶT NẾN</a>
+    </nav>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <!-- ================= 2. MÀN HÌNH CHÍNH (HERO SECTION) ================= -->
+  <section id="top" class="hero">
+    <div class="smoke-orb smoke-1"></div>
+    <div class="smoke-orb smoke-2"></div>
+
+    <div class="hero-content">
+      <p class="eyebrow hero-anim">BATCH #CD00016 — HANOI, VIETNAM</p>
+      <h1 class="hero-anim delay-1">Một khoảng lặng<br><em>dành riêng cho khứu giác.</em></h1>
+      <p class="hero-desc hero-anim delay-2">
+        Nến thơm sáp dừa & đậu nành thực vật, đổ tay từng mẻ nhỏ. Lành tính cho hệ hô hấp, không khói đen, giữ lại sự tĩnh tại và ấm áp nguyên bản cho căn phòng của bạn.
+      </p>
+      <div class="hero-actions hero-anim delay-3">
+        <a href="#scents" class="btn-primary smooth-link">KHÁM PHÁ TẦNG HƯƠNG</a>
+        <a href="#safety" class="btn-ghost smooth-link">CAM KẾT SỨC KHỎE</a>
+      </div>
+    </div>
+
+    <div class="hero-visual hero-anim delay-2">
+      <!-- [SỬA TẠI ĐÂY - ẢNH HERO]: Thay src="images/hero.jpg" khi có ảnh thật -->
+      <div class="image-frame">
+        <img src="images/hero.jpg" alt="Nến thơm thủ công LẶNG" class="parallax-img" />
+        <div class="candle-glow"></div>
+      </div>
+      <div class="hero-caption-row">
+        <span>FIG 01. COCONUT & SOY WAX</span>
+        <span>175G / 100G</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dải chữ chạy ngang -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>100% PLANT-BASED COCONUT & SOY WAX</span>
+      <span>•</span>
+      <span>PARABEN & PHTHALATE FREE</span>
+      <span>•</span>
+      <span>LEAD-FREE COTTON WICK</span>
+      <span>•</span>
+      <span>SMALL-BATCH HAND-POURED IN HANOI</span>
+      <span>•</span>
+      <span>100% PLANT-BASED COCONUT & SOY WAX</span>
+      <span>•</span>
+      <span>PARABEN & PHTHALATE FREE</span>
+      <span>•</span>
+      <span>LEAD-FREE COTTON WICK</span>
+      <span>•</span>
+      <span>SMALL-BATCH HAND-POURED IN HANOI</span>
+      <span>•</span>
+    </div>
+  </div>
+
+  <!-- ================= 3. GỢI Ý MÙI HƯƠNG THEO TÂM TRẠNG (SCENT FINDER) ================= -->
+  <section class="finder-section reveal">
+    <div class="finder-box">
+      <span class="section-num">01 / SENSORY FINDER</span>
+      <h3>Hôm nay không gian của bạn đang cần điều gì?</h3>
+      <div class="mood-buttons" id="moodButtons">
+        <button type="button" class="mood-btn active" data-filter="all">Tất cả mùi hương</button>
+        <button type="button" class="mood-btn" data-filter="calm">Sau một ngày mệt mỏi, cần tĩnh tâm</button>
+        <button type="button" class="mood-btn" data-filter="focus">Tập trung đọc sách & làm việc</button>
+        <button type="button" class="mood-btn" data-filter="warm">Một buổi tối mưa ấm áp, dịu ngọt</button>
+        <button type="button" class="mood-btn" data-filter="floral">Thanh tao, nhẹ nhàng & lãng mạn</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. BỘ SƯU TẬP MÙI HƯƠNG (LOOKBOOK SO LE THANH THOÁT) ================= -->
+  <section id="scents" class="section">
+    <div class="section-header reveal">
+      <span class="section-num">02 / OLFACTORY ARCHIVE</span>
+      <h2>Cấu trúc 03 tầng hương</h2>
+      <p>Mỗi hũ nến LẶNG được xây dựng theo cấu trúc tháp hương chuẩn mực, chuyển biến tự nhiên theo thời gian sáp tan chảy.</p>
+    </div>
+
+    <div class="lookbook-list" id="scentList">
+
+      <!-- MÙI 1: ROSE OUD -->
+      <article class="lookbook-item reveal" data-mood="calm">
+        <div class="lookbook-img">
+          <!-- [SỬA TẠI ĐÂY - ẢNH MÙI 1]: Thay src="images/rose-oud.jpg" -->
+          <img src="images/rose-oud.jpg" alt="Rose Oud Scented Candle" />
+          <span class="tag">NO. 01 — BESTSELLER</span>
+        </div>
+        <div class="lookbook-info">
+          <div class="info-header">
+            <div>
+              <span class="scent-category">WOODY • ORIENTAL • DEEP</span>
+              <h3>ROSE OUD</h3>
+            </div>
+            <!-- [SỬA TẠI ĐÂY - GIÁ BÁN] -->
+            <span class="price" data-price-175="240.000đ" data-price-100="165.000đ">240.000đ</span>
+          </div>
+
+          <p class="scent-story">
+            Sự đối lập đầy mê hoặc giữa nét mềm mại của cánh hồng khô và chiều sâu trầm mặc của gỗ trầm hương cũ. Mùi hương lý tưởng để gác lại ồn ào ngoài cánh cửa.
+          </p>
+
+          <!-- Độ tỏa hương & Diện tích phòng -->
+          <div class="intensity-row">
+            <span>Độ tỏa hương: <strong>●●●●○</strong> (Đậm vừa)</span>
+            <span>Không gian: <strong>15 – 25m²</strong></span>
+          </div>
+
+          <div class="pyramid-box">
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG ĐẦU (TOP)</span>
+              <span class="tier-notes">Hoa hồng Damask, Tiêu hồng, Cam Bergamot</span>
+            </div>
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG GIỮA (HEART)</span>
+              <span class="tier-notes">Gỗ Trầm Hương (Oud), Đinh hương, Nhựa thơm</span>
+            </div>
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG CUỐI (BASE)</span>
+              <span class="tier-notes">Hổ phách ấm (Warm Amber), Gỗ Đàn Hương, Xạ hương trắng</span>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="size-selector">
+              <button type="button" class="size-btn active" data-size="175g">175g (~40h)</button>
+              <button type="button" class="size-btn" data-size="100g">100g (~24h)</button>
+            </div>
+            <button type="button" class="select-order-btn" data-scent="ROSE OUD">CHỌN MÙI NÀY <span>→</span></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- MÙI 2: TEA FOREST -->
+      <article class="lookbook-item reverse reveal" data-mood="focus">
+        <div class="lookbook-img">
+          <!-- [SỬA TẠI ĐÂY - ẢNH MÙI 2]: Thay src="images/tea-forest.jpg" -->
+          <img src="images/tea-forest.jpg" alt="Tea Forest Scented Candle" />
+          <span class="tag">NO. 02 — FRESH & CALM</span>
+        </div>
+        <div class="lookbook-info">
+          <div class="info-header">
+            <div>
+              <span class="scent-category">GREEN • HERBAL • WOODSY</span>
+              <h3>TEA FOREST</h3>
+            </div>
+            <span class="price" data-price-175="240.000đ" data-price-100="165.000đ">240.000đ</span>
+          </div>
+
+          <p class="scent-story">
+            Cảm giác bước chân vào một khu rừng thông sau cơn mưa sớm, nơi mùi lá trà xanh thanh khiết quyện cùng rêu ẩm và thớ gỗ tuyết tùng mát lành.
+          </p>
+
+          <div class="intensity-row">
+            <span>Độ tỏa hương: <strong>●●●○○</strong> (Dịu nhẹ)</span>
+            <span>Không gian: <strong>12 – 20m²</strong></span>
+          </div>
+
+          <div class="pyramid-box">
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG ĐẦU (TOP)</span>
+              <span class="tier-notes">Lá trà xanh tươi, Vỏ cam Bergamot, Bạc hà nhẹ</span>
+            </div>
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG GIỮA (HEART)</span>
+              <span class="tier-notes">Lá thông non, Tre xanh, Hoa nhài trắng</span>
+            </div>
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG CUỐI (BASE)</span>
+              <span class="tier-notes">Gỗ Tuyết Tùng (Cedarwood), Rêu sồi (Oakmoss), Cỏ Vetiver</span>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="size-selector">
+              <button type="button" class="size-btn active" data-size="175g">175g (~40h)</button>
+              <button type="button" class="size-btn" data-size="100g">100g (~24h)</button>
+            </div>
+            <button type="button" class="select-order-btn" data-scent="TEA FOREST">CHỌN MÙI NÀY <span>→</span></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- MÙI 3: WARM AMBER -->
+      <article class="lookbook-item reveal" data-mood="warm">
+        <div class="lookbook-img">
+          <!-- [SỬA TẠI ĐÂY - ẢNH MÙI 3]: Thay src="images/warm-amber.jpg" -->
+          <img src="images/warm-amber.jpg" alt="Warm Amber Scented Candle" />
+          <span class="tag">NO. 03 — TOBACCO & WARM</span>
+        </div>
+        <div class="lookbook-info">
+          <div class="info-header">
+            <div>
+              <span class="scent-category">AMBER • SPICY • BALSAMIC</span>
+              <h3>WARM AMBER</h3>
+            </div>
+            <span class="price" data-price-175="240.000đ" data-price-100="165.000đ">240.000đ</span>
+          </div>
+
+          <p class="scent-story">
+            Như ánh đèn vàng dịu trong căn phòng nhỏ ngày gió lạnh. Hổ phách quyện cùng chút cay ấm của bạch đậu khấu và vị ngọt thanh từ đậu Vanilla tự nhiên.
+          </p>
+
+          <div class="intensity-row">
+            <span>Độ tỏa hương: <strong>●●●●○</strong> (Ấm áp)</span>
+            <span>Không gian: <strong>15 – 25m²</strong></span>
+          </div>
+
+          <div class="pyramid-box">
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG ĐẦU (TOP)</span>
+              <span class="tier-notes">Bạch đậu khấu (Cardamom), Quýt vàng, Quế chi nhẹ</span>
+            </div>
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG GIỮA (HEART)</span>
+              <span class="tier-notes">Nhựa Hổ Phách vàng (Golden Amber), Hoa Labdanum</span>
+            </div>
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG CUỐI (BASE)</span>
+              <span class="tier-notes">Quả Vanilla Madagascar, Nhựa cánh kiến trắng (Benzoin), Gỗ Guaiac</span>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="size-selector">
+              <button type="button" class="size-btn active" data-size="175g">175g (~40h)</button>
+              <button type="button" class="size-btn" data-size="100g">100g (~24h)</button>
+            </div>
+            <button type="button" class="select-order-btn" data-scent="WARM AMBER">CHỌN MÙI NÀY <span>→</span></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- MÙI 4: BULGARIAN ROSE -->
+      <article class="lookbook-item reverse reveal" data-mood="floral">
+        <div class="lookbook-img">
+          <!-- [SỬA TẠI ĐÂY - ẢNH MÙI 4]: Thay src="images/bulgarian-rose.jpg" -->
+          <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=85" alt="Bulgarian Rose Scented Candle" />
+          <span class="tag">NO. 04 — LIMITED BATCH</span>
+        </div>
+        <div class="lookbook-info">
+          <div class="info-header">
+            <div>
+              <span class="scent-category">FLORAL • DEWY • SOFT MUSK</span>
+              <h3>BULGARIAN ROSE</h3>
+            </div>
+            <span class="price" data-price-175="250.000đ" data-price-100="175.000đ">250.000đ</span>
+          </div>
+
+          <p class="scent-story">
+            Không phải mùi hoa hồng phấn nồng gắt, Bulgarian Rose của LẶNG giữ trọn nét thanh tao của đóa hồng sớm mai còn đọng sương trên lá xanh.
+          </p>
+
+          <div class="intensity-row">
+            <span>Độ tỏa hương: <strong>●●●○○</strong> (Thanh thoát)</span>
+            <span>Không gian: <strong>12 – 20m²</strong></span>
+          </div>
+
+          <div class="pyramid-box">
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG ĐẦU (TOP)</span>
+              <span class="tier-notes">Sương sớm, Lá xanh nghiền nhẹ, Quả vải tươi</span>
+            </div>
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG GIỮA (HEART)</span>
+              <span class="tier-notes">Hoa hồng Bulgaria, Hoa mẫu đơn trắng, Phong lữ</span>
+            </div>
+            <div class="pyramid-row">
+              <span class="tier-label">TẦNG CUỐI (BASE)</span>
+              <span class="tier-notes">Xạ hương trắng thanh khiết, Gỗ tuyết tùng mềm</span>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="size-selector">
+              <button type="button" class="size-btn active" data-size="175g">175g (~40h)</button>
+              <button type="button" class="size-btn" data-size="100g">100g (~24h)</button>
+            </div>
+            <button type="button" class="select-order-btn" data-scent="BULGARIAN ROSE">CHỌN MÙI NÀY <span>→</span></button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 5. CAM KẾT SỨC KHỎE & CÂU CHUYỆN THỦ CÔNG ================= -->
+  <section id="safety" class="section craft-section">
+    <div class="craft-box reveal">
+      <div class="craft-col">
+        <span class="section-num">03 / HEALTH & CLEAN BURN</span>
+        <h2>An toàn cho hơi thở,<br><em>lành tính cho không gian.</em></h2>
+        <div class="story-paragraphs">
+          <p>
+            Một hũ nến thơm chỉ thực sự giúp bạn thư giãn khi bạn hoàn toàn yên tâm hít thở trong căn phòng đóng kín. Tại <strong>LẶNG</strong>, tiêu chuẩn an toàn cho sức khỏe con người được đặt lên trên mọi yếu tố thẩm mỹ:
+          </p>
+          <p>
+            <strong>100% Sáp thực vật nguyên chất:</strong> Phối trộn từ sáp dừa (Coconut Wax) và sáp đậu nành (Soy Wax), nói không tuyệt đối với sáp Paraffin gốc dầu mỏ — giúp nến cháy ở nhiệt độ thấp, không giải phóng benzen hay khói đen gây kích ứng đường hô hấp.
+          </p>
+          <p>
+            <strong>Tinh dầu chuẩn quốc tế (IFRA) & Bấc mộc không chì:</strong> Toàn bộ hương liệu không chứa Phthalate hay Paraben gây hại nội tiết. Sợi bấc dệt từ 100% cotton tự nhiên chưa tẩy trắng, không lõi kẽm hay chì, an toàn cho phòng ngủ và gia đình có thú cưng.
+          </p>
+        </div>
+
+        <div class="safety-badges">
+          <div class="badge-item">
+            <strong>0% PARAFFIN</strong>
+            <span>Không sáp dầu mỏ</span>
+          </div>
+          <div class="badge-item">
+            <strong>PHTHALATE-FREE</strong>
+            <span>Đạt chuẩn an toàn IFRA</span>
+          </div>
+          <div class="badge-item">
+            <strong>LEAD-FREE WICK</strong>
+            <span>Bấc cotton nguyên mộc</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="guide" class="craft-col border-left">
+        <span class="section-num">04 / THE STORY & RITUAL</span>
+        <h2>Làm bằng tay,<br><em>đợi đủ thời gian.</em></h2>
+        <p class="story-sub">
+          Giữa nhịp sống vội vã của Hà Nội, từng mẻ nến LẶNG được rót thủ công ở nhiệt độ chuẩn và ủ hương đủ ngày trước khi đến tay bạn. Để ngọn nến cháy đẹp và bền mùi nhất:
+        </p>
+        <ul class="ritual-list">
+          <li><span>01.</span> <strong>Lần đốt đầu tiên (1.5 – 2 giờ):</strong> Đợi lớp sáp mặt tan chảy đều ra tận thành hũ để bề mặt phẳng mịn, tránh hiện tượng lõm sáp ở những lần sau.</li>
+          <li><span>02.</span> <strong>Cắt tỉa bấc còn 0.5 cm:</strong> Trước mỗi lần thắp lại, bấm bỏ phần đầu bấc cháy đen để ngọn lửa êm, không bùng lớn và không sinh muội khói.</li>
+          <li><span>03.</span> <strong>Thời lượng lý tưởng:</strong> Không đốt quá 4 giờ liên tục. Đặt hũ nến trên bề mặt phẳng chịu nhiệt, tránh gió lùa trực tiếp từ quạt hoặc cửa sổ.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. HỎI ĐÁP NHANH (FAQ ACCORDION) ================= -->
+  <section id="faq" class="section faq-section reveal">
+    <div class="section-header">
+      <span class="section-num">05 / GOOD TO KNOW</span>
+      <h2>Câu hỏi thường gặp</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Phòng ngủ nhỏ nên chọn hũ 100g hay 175g?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Hũ <strong>100g</strong> (đốt ~20–24 giờ) phù hợp với bàn làm việc hoặc phòng ngủ nhỏ dưới 15m². Nếu bạn muốn hương lan tỏa trọn vẹn cho phòng từ 15–25m² hoặc làm quà tặng chỉn chu, hũ <strong>175g</strong> (đốt ~35–40 giờ) là lựa chọn tối ưu nhất.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Thời gian giao hàng và chính sách nếu vỡ hũ khi vận chuyển?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Nội thành Hà Nội nhận hỏa tốc trong ngày (2–4 tiếng). Các tỉnh khác nhận sau 2–3 ngày. Mọi hũ nến đều được bọc chống sốc nhiều lớp; nếu không may xảy ra nứt vỡ khi nhận hàng, LẶNG <strong>đổi mới miễn phí 100%</strong> ngay lập tức.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Nến LẶNG có nhận gói quà và viết thiệp tay không?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Có. Mỗi đơn hàng đều đi kèm hộp giấy mộc tối giản dán tem niêm phong của LẶNG. Bạn chỉ cần để lại lời nhắn ở mục Ghi chú bên dưới, tụi mình sẽ viết thiệp tay miễn phí giúp bạn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. FORM ĐẶT HÀNG NHANH ================= -->
+  <section id="order" class="section order-section">
+    <div class="order-wrapper reveal">
+      <span class="section-num">06 / DIRECT ORDER</span>
+      <h2>Đặt nến từ LẶNG</h2>
+      <p>Chọn mùi hương và điền thông tin bên dưới. Hệ thống sẽ tạo sẵn nội dung đơn hàng để bạn gửi trực tiếp qua Instagram hoặc Zalo của LẶNG.</p>
+
+      <form id="orderForm" class="order-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="scentSelect">MÙI HƯƠNG</label>
+            <select id="scentSelect" required>
+              <option value="ROSE OUD">ROSE OUD (Trầm hương & Hoa hồng)</option>
+              <option value="TEA FOREST">TEA FOREST (Trà xanh & Rừng thông)</option>
+              <option value="WARM AMBER">WARM AMBER (Hổ phách & Vanilla)</option>
+              <option value="BULGARIAN ROSE">BULGARIAN ROSE (Hoa hồng sớm mai)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sizeSelect">DUNG TÍCH</label>
+            <select id="sizeSelect" required>
+              <option value="175g">Hũ 175g (~35–40 giờ đốt)</option>
+              <option value="100g">Hũ 100g (~20–24 giờ đốt)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="qtyInput">SỐ LƯỢNG</label>
+            <input type="number" id="qtyInput" value="1" min="1" max="16" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customerName">TÊN CỦA BẠN</label>
+            <input type="text" id="customerName" placeholder="Ví dụ: Minh Anh" required />
+          </div>
+          <div class="form-group">
+            <label for="customerNote">GHI CHÚ / LỜI CHÚC VIẾT TAY (NẾU CÓ)</label>
+            <input type="text" id="customerNote" placeholder="Gói quà hộp Kraft, viết thiệp tay..." />
+          </div>
+        </div>
+
+        <div class="order-actions">
+          <button type="submit" class="btn-primary">SAO CHÉP ĐƠN & MỞ INSTAGRAM</button>
+          <!-- [SỬA TẠI ĐÂY - LINK ZALO]: Thay số điện thoại Zalo của mày -->
+          <a href="https://zalo.me/0338251604" target="_blank" class="btn-ghost">NHẮN TRỰC TIẾP QUA ZALO ↗</a>
+        </div>
+        <p id="orderFeedback" class="feedback-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= 8. CHÂN TRANG (FOOTER) ================= -->
+  <footer class="footer">
+    <div class="footer-left">
+      <span class="brand-logo">LẶNG</span>
+      <p>CLEAN PLANT-BASED SCENTED CANDLES — HANOI, VIETNAM</p>
+    </div>
+    <div class="footer-right">
+      <!-- [SỬA TẠI ĐÂY - MẠNG XÃ HỘI] -->
+      <a href="https://instagram.com/lang.scent" target="_blank">INSTAGRAM</a>
+      <a href="https://facebook.com/profile.php?id=61596957200479" target="_blank">FACEBOOK</a>
+      <span>langscent.com © 2026</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
