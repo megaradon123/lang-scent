@@ -163,37 +163,67 @@ function smoothScrollTo(targetEl) {
     });
   });
   
-  // 9. XỬ LÝ FORM ĐẶT HÀNG NHANH
-  const orderForm = document.getElementById('orderForm');
-  const feedbackMsg = document.getElementById('orderFeedback');
-  
-  // [SỬA TẠI ĐÂY - USERNAME INSTAGRAM]: Thay username Instagram của LẶNG
-  const INSTAGRAM_URL = 'https://ig.me/m/langscent';
-  
-  orderForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-  
-    const scent = document.getElementById('scentSelect').value;
-    const size = document.getElementById('sizeSelect').value;
-    const qty = document.getElementById('qtyInput').value;
-    const name = document.getElementById('customerName').value.trim();
-    const note = document.getElementById('customerNote').value.trim() || 'Không có';
-  
-    const orderSummary =
-  `[ĐƠN ĐẶT NẾN LẶNG]
-  - Khách hàng: ${name}
-  - Mùi hương: ${scent} (${size})
-  - Số lượng: ${qty} hũ
-  - Ghi chú: ${note}`;
-  
+ // 9. XỬ LÝ FORM ĐẶT HÀNG NHANH (TỐI ƯU MỞ ĐÚNG TRANG LẶNG TRÊN ĐIỆN THOẠI & PC)
+const orderForm = document.getElementById('orderForm');
+const feedbackMsg = document.getElementById('orderFeedback');
+
+// [SỬA TẠI ĐÂY - USERNAME INSTAGRAM]: Chỉ điền đúng tên nick IG (không có chữ @)
+const IG_USERNAME = 'lang.scent';
+
+function copyTextFallback(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  try {
+    document.execCommand('copy');
+  } catch (err) {}
+  document.body.removeChild(textarea);
+}
+
+orderForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const scent = document.getElementById('scentSelect').value;
+  const size = document.getElementById('sizeSelect').value;
+  const qty = document.getElementById('qtyInput').value;
+  const name = document.getElementById('customerName').value.trim();
+  const note = document.getElementById('customerNote').value.trim() || 'Không có';
+
+  const orderSummary =
+`[ĐƠN ĐẶT NẾN LẶNG]
+- Khách hàng: ${name}
+- Mùi hương: ${scent} (${size})
+- Số lượng: ${qty} hũ
+- Ghi chú: ${note}`;
+
+  // Copy đơn hàng (hỗ trợ cả trình duyệt thường lẫn trình duyệt mở từ TikTok/Zalo)
+  if (navigator.clipboard && window.isSecureContext) {
     try {
       await navigator.clipboard.writeText(orderSummary);
-      feedbackMsg.textContent = '✓ Đã sao chép thông tin đơn hàng! Đang mở hộp thoại nhắn tin...';
     } catch {
-      feedbackMsg.textContent = '✓ Đã tạo đơn! Hãy dán nội dung gửi cho LẶNG nhé.';
+      copyTextFallback(orderSummary);
     }
-  
+  } else {
+    copyTextFallback(orderSummary);
+  }
+
+  feedbackMsg.textContent = '✓ Đã sao chép đơn hàng! Đang mở trang Instagram của LẶNG để bạn bấm Nhắn tin và dán đơn...';
+
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+  if (isMobile) {
+    // Trên điện thoại: ưu tiên gọi thẳng app Instagram vào đúng trang của LẶNG
+    window.location.href = `instagram://user?username=${IG_USERNAME}`;
+    // Nếu máy chưa cài app Instagram thì tự chuyển sang bản web sau 1.2 giây
     setTimeout(() => {
-      window.open(INSTAGRAM_URL, '_blank');
-    }, 800);
-  });
+      window.location.href = `https://www.instagram.com/${IG_USERNAME}/`;
+    }, 1200);
+  } else {
+    // Trên máy tính: mở thẳng khung chat web
+    window.open(`https://ig.me/m/${IG_USERNAME}`, '_blank');
+  }
+});
