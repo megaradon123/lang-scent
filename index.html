@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>lặng — Thơm dịu để nhớ, Lặng yên để thương</title>
+  <meta name="description" content="Nến thơm sáp dừa và sáp đậu nành đổ tay theo mẻ nhỏ tại Hà Nội. Bấc cotton nguyên mộc, tinh dầu chuẩn an toàn IFRA.">
+
+  <!-- Favicon chữ l có đốm lửa -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151b'/%3E%3Ctext x='46%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e9e1d1' font-family='Georgia,serif' font-size='38' font-weight='400'%3El%3C/text%3E%3Ccircle cx='42' cy='46' r='3.2' fill='%23eaa75c'/%3E%3C/svg%3E">
+
+  <!-- Open Graph khi gửi link qua Zalo / Messenger / IG -->
+  <meta property="og:title" content="lặng — nến thơm thủ công">
+  <meta property="og:description" content="Thắp một ngọn, ở lại với mình một lúc. Sáp thực vật 100%, đổ tay tại Hà Nội.">
+  <meta property="og:image" content="anh/rose-oud-175.jpg">
+
+  <!-- Bộ font hỗ trợ dấu tiếng Việt chuẩn xác, nét rõ và có gu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LẶNG — HƯỚNG DẪN CHỈNH SỬA & THÊM ẢNH THẬT                  ║
+║  Bấm Ctrl+F và tìm dấu ✏️ để nhảy nhanh tới chỗ cần sửa      ║
+╠══════════════════════════════════════════════════════════════╣
+║  1. CÁCH THÊM ẢNH THẬT CHO TỪNG MÙI:                         ║
+║     - Tạo thư mục tên là "anh" nằm cạnh file index.html      ║
+║     - Bỏ ảnh chụp vào đó (tỉ lệ dọc 4:5, dưới 500KB).        ║
+║     - Đặt tên file khớp với mục `photos` trong [SỬA-3]:      ║
+║       + lon : ảnh hũ 175g (vd: "anh/rose-oud-175.jpg")       ║
+║       + nho : ảnh hũ 100g (vd: "anh/rose-oud-100.jpg")       ║
+║       + burn: ảnh đang đốt / chi tiết tem (tuỳ chọn)         ║
+║                                                              ║
+║  2. CÁC MỤC CẤU HÌNH Ở CUỐI FILE (<script>):                 ║
+║     [SỬA-1] SHOP     : SĐT, Zalo, IG, link Google Sheet      ║
+║     [SỬA-2] SIZES    : Dung tích, giờ đốt, giá chung         ║
+║     [SỬA-3] PRODUCTS : 4 mùi hương & đường dẫn ảnh           ║
+║     [SỬA-4] BATCHES  : Mã lô sản xuất (CD00016)              ║
+║     [SỬA-5] FAQ      : Câu hỏi thường gặp                    ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<style>
+/* ✏️ [SỬA-0] BẢNG MÀU & FONT CHỮ */
+:root{
+  color-scheme:dark;
+  --bg:#121318;          /* Đêm chàm sâu */
+  --bg-2:#191a21;
+  --ivory:#ebe3d3;       /* Kem giấy ấm */
+  --mist:#aba5a9;        /* Khói xám dịu, đủ tương phản dễ đọc */
+  --ember:#eaa75c;       /* Ánh lửa nến */
+  --paper:#dfd5c3;       /* Giấy hướng dẫn */
+  --ink:#26221e;
+  --line:rgba(235,227,211,.15);
+  --light:#c98a45;       /* Ánh sáng đổi theo từng mùi */
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  --gl:max(24px,env(safe-area-inset-left,0px));
+  --gr:max(24px,env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{
+  scroll-behavior:smooth;
+  overscroll-behavior-y:none;
+  scroll-padding-top:env(safe-area-inset-top,0px);
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ivory);
+  font:300 15.5px/1.85 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+  overflow-x:clip;
+  position:relative;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+
+/* Nhiễu hạt giấy mịn & Quầng sáng ấm theo con trỏ */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.026;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.cursor-aura{
+  position:fixed;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--light) 14%,transparent) 0%,transparent 70%);
+  pointer-events:none;transform:translate(-50%,-50%);z-index:1;
+  transition:background .9s ease;
+}
+@media (pointer:coarse){.cursor-aura{display:none}}
+
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.18;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5vw,4rem)}
+h3{font-size:1.5rem;font-weight:400}
+p{margin:0 0 1.1em;max-width:60ch}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:1px solid var(--ember);outline-offset:4px}
+
+.wrap{max-width:calc(1200px + var(--gl) + var(--gr));margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+[id]{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
+.block{padding-block:clamp(96px,14vw,185px)}
+.muted{color:var(--mist);font-size:.88rem}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:10px 34px;border:1px solid currentColor;border-radius:99px;
+  background:transparent;text-decoration:none;letter-spacing:.03em;font-size:.88rem;
+  transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease),transform .35s var(--ease);
+}
+.btn:hover{border-color:var(--ember);color:var(--ember);transform:translateY(-1px)}
+.btn.solid{background:var(--ivory);border-color:var(--ivory);color:var(--bg);font-weight:400}
+.btn.solid:hover{background:var(--ember);border-color:var(--ember);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.link{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;font-size:.86rem}
+
+/* Chữ "lặng": dấu nặng là đốm lửa */
+.mark{display:inline-block;white-space:nowrap;font-family:var(--serif);font-weight:400;letter-spacing:.04em;line-height:1}
+.mark i{font-style:normal}
+.mark i::after{
+  content:"";display:inline-block;vertical-align:-.17em;margin-left:-.33em;margin-right:.24em;
+  width:.09em;height:.09em;border-radius:50%;background:var(--ember);
+  box-shadow:0 0 .12em var(--ember),0 0 .45em rgba(234,167,92,.75);
+  animation:breathe 5s ease-in-out infinite;
+}
+@keyframes breathe{50%{opacity:.6;box-shadow:0 0 .06em var(--ember),0 0 .22em rgba(234,167,92,.45)}}
+
+/* ───── Tranh vẽ tay & Lửa ───── */
+.draw{fill:currentColor;color:var(--ivory)}
+.draw text{font-family:var(--serif);font-weight:400;text-anchor:middle}
+.flame{transform-box:fill-box;transform-origin:50% 92%;animation:flicker 3.6s ease-in-out infinite}
+@keyframes flicker{
+  22%{transform:scale(.97,1.05) skewX(.9deg)}
+  47%{transform:scale(1.02,.96) skewX(-.5deg)}
+  71%{transform:scale(.99,1.025) skewX(-1deg)}
+}
+
+/* ───── Màn mở đầu (Cuộn để quẹt diêm châm nến) ───── */
+.intro{position:relative;height:260vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage svg{position:absolute;left:50%;bottom:6svh;transform:translateX(-50%);height:min(68svh,112vw);aspect-ratio:600/640;overflow:visible}
+.caption{position:absolute;left:0;right:0;top:calc(9svh + env(safe-area-inset-top,0px));text-align:center;pointer-events:none}
+.caption>*{position:absolute;left:24px;right:24px;margin:0 auto;opacity:0}
+.caption>:first-child{opacity:1}
+.caption .mark{font-size:clamp(4.8rem,13vw,8.8rem)}
+.caption div p{margin:30px auto 0;color:var(--mist);letter-spacing:.12em;font-size:.84rem}
+.line{font:italic 400 clamp(1.85rem,4.2vw,3.1rem)/1.35 var(--serif)}
+.hint{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mist);font-size:.78rem;letter-spacing:.1em;pointer-events:none}
+.skip{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));background:none;border:0;padding:10px;color:var(--mist);font-size:.78rem;letter-spacing:.08em;z-index:2}
+.skip:hover{color:var(--ivory)}
+
+/* ───── Thanh điều hướng & Sợi chỉ tiến độ ───── */
+.top{
+  position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:55;
+  background:rgba(18,19,24,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  opacity:0;visibility:hidden;transition:opacity .55s var(--ease),visibility .55s;
+}
+.top.show{opacity:1;visibility:visible}
+.top .wrap{display:flex;align-items:center;gap:32px;height:70px}
+.wick-progress{position:absolute;left:0;bottom:-1px;height:1.5px;width:0%;background:var(--ember)}
+.logo{text-decoration:none;margin-right:auto;font-size:2rem;padding-bottom:6px}
+.nav{display:flex;gap:30px;font-size:.84rem;letter-spacing:.02em}
+.nav a{text-decoration:none;color:var(--mist);padding-block:8px;transition:color .3s}
+.nav a:hover{color:var(--ivory)}
+.cart-btn,.menu-btn{background:none;border:0;padding:10px 0;min-height:44px;font-size:.84rem;white-space:nowrap}
+.cart-btn span{display:inline-block;min-width:1.4em;color:var(--ember);font-weight:500}
+.menu-btn{display:none}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .top .wrap{gap:20px}
+  .nav{display:none;position:absolute;left:0;right:0;top:70px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--gr) 24px var(--gl)}
+  .nav.open{display:flex}
+  .nav a{padding-block:13px;font-size:.96rem}
+}
+
+/* ───── Danh sách mùi hương nối tiếp (Kéo xuống xem từng mùi) ───── */
+.collection{
+  position:relative;padding-block:clamp(96px,11vw,150px) 80px;
+  background:radial-gradient(65% 45% at 30% 35%,color-mix(in srgb,var(--light) 20%,transparent),transparent 78%);
+  transition:background 1s var(--ease);
+}
+.intro-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.intro-text p{justify-self:end;color:var(--mist);max-width:42ch;margin:0}
+
+.scents-flow{
+  display:flex;
+  flex-direction:column;
+}
+
+.panel{
+  display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);
+  gap:clamp(32px,7vw,105px);
+  padding-block:clamp(64px,9vw,120px);
+  border-bottom:1px solid var(--line);
+  align-items:start;
+  position:relative;
+}
+.panel:last-child{
+  border-bottom:none;
+  padding-bottom:24px;
+}
+
+/* Ánh sáng riêng hắt nhẹ sau khung ảnh từng mùi */
+.panel::before{
+  content:"";position:absolute;left:10%;top:18%;width:38%;height:60%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--item-light) 22%,transparent),transparent 70%);
+  pointer-events:none;z-index:0;filter:blur(24px);
+}
+
+.visual{position:sticky;top:96px;z-index:1}
+.frame{
+  position:relative;aspect-ratio:4/5;max-height:calc(100svh - 150px);width:100%;margin-inline:auto;
+  border-radius:999px 999px 10px 10px;overflow:hidden;
+  background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--item-light) 15%,var(--bg-2)),var(--bg));
+  border:1px solid var(--line);
+}
+.frame svg,.frame img{position:absolute;inset:0;width:100%;height:100%}
+.frame img{
+  object-fit:cover;
+  transition:transform .9s var(--ease),opacity .5s ease;
+  animation:photoFade .65s var(--ease);
+}
+.frame:hover img{transform:scale(1.03)}
+@keyframes photoFade{from{opacity:.25;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+
+/* Ánh sáng ấm hắt nhẹ lên ảnh thật theo đúng màu của mùi */
+.frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 85%,color-mix(in srgb,var(--item-light) 24%,transparent),transparent 65%);
+  mix-blend-mode:screen;opacity:.5;
+}
+
+/* Nút chuyển góc ảnh (Hũ 175g / Hũ 100g / Khi thắp) */
+.gallery-dots{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px;
+}
+.gallery-dots button{
+  background:transparent;border:1px solid var(--line);border-radius:99px;
+  padding:6px 15px;font-size:.76rem;color:var(--mist);letter-spacing:.03em;
+  transition:all .3s ease;
+}
+.gallery-dots button.active,
+.gallery-dots button:hover{
+  border-color:var(--ember);color:var(--ivory);background:rgba(234,167,92,.1);
+}
+.photo-hint{
+  text-align:center;font-size:.75rem;color:var(--mist);margin-top:8px;opacity:.75;
+}
+
+.panel-info{position:relative;z-index:1}
+.scent-index{display:block;font-size:.78rem;letter-spacing:.16em;color:var(--mist);margin-bottom:6px;text-transform:uppercase}
+.moment{font:italic 400 1.3rem/1.45 var(--serif);color:var(--ember);margin-bottom:10px}
+.panel h3.name{font-size:clamp(3rem,5.8vw,5.1rem);font-weight:400;line-height:1.08}
+.family{color:var(--mist);font-size:.84rem;letter-spacing:.05em;margin:8px 0 26px}
+.badge{color:var(--ember);margin-left:14px;font-weight:400}
+.story-line{font:400 clamp(1.22rem,1.8vw,1.46rem)/1.72 var(--serif);max-width:42ch}
+
+.notes{list-style:none;margin:36px 0 0;padding:0;position:relative}
+.notes::before{content:"";position:absolute;left:4px;top:14px;bottom:40px;width:1px;background:linear-gradient(var(--item-light),transparent)}
+.notes li{position:relative;padding:0 0 20px 34px}
+.notes li::before{content:"";position:absolute;left:0;top:10px;width:9px;height:9px;border-radius:50%;border:1px solid var(--item-light);background:var(--bg)}
+.notes li:nth-child(2)::before{background:color-mix(in srgb,var(--item-light) 50%,var(--bg))}
+.notes li:nth-child(3)::before{background:var(--item-light)}
+.notes b{display:block;font:italic 500 1.15rem/1.55 var(--serif)}
+.notes span{color:var(--mist);font-size:.92rem}
+
+.facts{display:flex;flex-wrap:wrap;gap:12px 48px;border-block:1px solid var(--line);padding-block:18px;margin:14px 0 30px}
+.facts dt{font-size:.78rem;color:var(--mist)}
+.facts dd{margin:0;display:flex;align-items:center;gap:12px}
+.meter{display:inline-flex;gap:6px}
+.meter i{width:5px;height:5px;border-radius:50%;background:var(--line)}
+.meter i.on{background:var(--ember)}
+
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0;margin:0 0 20px}
+.sizes label{position:relative;display:flex}
+.sizes input{position:absolute;opacity:0;pointer-events:none}
+.sizes span{flex:1;border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:border-color .4s,background .4s}
+.sizes b{display:block;font:500 1.7rem/1.3 var(--serif)}
+.sizes small{display:block;color:var(--mist);font-size:.78rem;line-height:1.7}
+.sizes input:checked+span{border-color:var(--ember);background:rgba(234,167,92,.09)}
+.sizes input:focus-visible+span{outline:1px solid var(--ember);outline-offset:4px}
+
+.buy-row{display:flex;flex-wrap:wrap;gap:12px}
+.buy-row .btn{flex:1 1 200px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px}
+.qty button{background:none;border:0;width:48px;height:50px;font-size:1.2rem;border-radius:50%}
+.qty input,.qty output{width:34px;text-align:center;background:none;border:0;padding:0;font-variant-numeric:tabular-nums}
+.pack{margin-top:20px;color:var(--mist);font-size:.84rem}
+
+@media (max-width:860px){
+  .intro-text{grid-template-columns:1fr;padding-bottom:32px}.intro-text p{justify-self:start}
+  .panel{grid-template-columns:minmax(0,1fr);padding-block:48px;gap:28px}
+  .panel::before{width:80%;height:35%;top:10%}
+  .visual{position:static}
+  .frame{aspect-ratio:4/5;max-width:420px;max-height:none}
+}
+@media (max-width:400px){.sizes{grid-template-columns:1fr}}
+
+/* Bảng giá nhanh */
+.prices{margin-top:clamp(64px,8vw,110px);padding-top:48px;border-top:1px solid var(--line)}
+.table-wrap{overflow-x:auto;margin-top:26px}
+table{width:100%;border-collapse:collapse;min-width:300px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:18px 6px;border-bottom:1px solid var(--line);font-weight:300}
+th:first-child{text-align:left}
+thead th{font-size:.78rem;color:var(--mist)}
+tbody th{font:italic 400 1.4rem/1.35 var(--serif)}
+td button{background:none;border:0;padding:10px 0;white-space:nowrap}
+td button b{font-weight:400;color:var(--ember);margin-left:8px;font-size:1.15rem}
+td button:hover{color:var(--ember)}
+
+/* ───── Câu chuyện: chữ sáng dần theo nhịp cuộn ───── */
+.story{border-top:1px solid var(--line)}
+.story h2{font-size:1.5rem;font-style:italic;color:var(--ember);margin-bottom:38px}
+.lit{font:400 clamp(1.85rem,4.2vw,3.4rem)/1.55 var(--serif);max-width:23em;margin:0}
+.lit span{opacity:.22;transition:opacity .5s}
+.lit span.on{opacity:1}
+.aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:64px;color:var(--mist)}
+.aside p{margin:0}
+.steps{list-style:none;margin:clamp(80px,10vw,130px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding:32px 28px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--ember)}
+.steps h3::before{content:counter(s) ". ";color:var(--mist)}
+.steps p{font-size:.88rem;color:var(--mist);margin-top:10px}
+@media (max-width:800px){
+  .aside{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .steps li{border-top:0;border-left:1px solid var(--line);padding:0 0 32px 28px}
+  .steps li::before{top:12px;left:-4px}
+}
+
+/* ───── Nguyên liệu & Thẻ tra cứu mã lô ───── */
+.trust{background:var(--bg-2)}
+.pledge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px);margin:64px 0 0;padding:0;list-style:none}
+.pledge li{border-top:1px solid var(--line);padding-block:32px}
+.pledge b{display:block;font:400 clamp(2.5rem,5vw,3.9rem)/1.2 var(--serif);margin-bottom:6px}
+.pledge h3{font-size:1.25rem}
+.pledge p{color:var(--mist);margin:8px 0 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,110px);margin-top:64px;align-items:start}
+.duo dl{margin:18px 0 0}
+.duo dl div{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-block:13px;font-size:.89rem}
+.duo dt{color:var(--mist)}
+.duo dd{margin:0;text-align:right}
+
+.batch{background:#b99a74;color:var(--ink);border-radius:8px;padding:44px clamp(22px,4vw,40px) 32px;position:relative}
+.batch::before{content:"";position:absolute;top:16px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg-2)}
+.batch dt,.batch .muted{color:var(--ink)}
+.batch dl div{border-color:rgba(39,35,31,.28)}
+.batch form{display:flex;gap:14px;flex-wrap:wrap}
+.batch input{flex:1 1 140px;min-width:0;min-height:50px;border:0;border-bottom:1px solid var(--ink);background:transparent;border-radius:0;font-size:16px;color:var(--ink)}
+.batch .btn:hover{color:var(--ink);border-color:var(--ink)}
+.batch .btn.solid{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+@media (max-width:800px){.pledge,.duo{grid-template-columns:1fr}}
+
+/* ───── Tờ hướng dẫn bằng giấy sáng ───── */
+.leaflet{background:var(--paper);color:var(--ink);color-scheme:light}
+.leaflet .muted{color:#554e44}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,110px);margin-top:56px;align-items:start}
+.cols>*{min-width:0}
+.leaflet h3{font-style:italic;margin-bottom:16px}
+details{border-bottom:1px solid rgba(39,35,31,.22)}
+.cols details:first-of-type{border-top:1px solid rgba(39,35,31,.22)}
+summary{cursor:pointer;padding:20px 36px 20px 0;list-style:none;position:relative;font:500 1.2rem/1.45 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:300 1.4rem var(--sans)}
+details[open]>summary::after{content:"−"}
+details ul,details ol{padding-left:20px;margin:0 0 24px}
+details li{margin-bottom:10px}
+.urgent{margin-top:32px;background:var(--ink);color:var(--ivory);border-radius:14px;padding:28px}
+.urgent ul{padding-left:18px;margin:0}
+.urgent li{margin-bottom:10px}
+.urgent b{color:var(--ember);font-weight:500}
+
+.calc{margin-top:72px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.calc h3,.calc output{grid-column:1/-1;margin:0}
+.calc label{display:grid;gap:6px}
+.calc select{min-height:50px;border:1px solid rgba(39,35,31,.3);border-radius:99px;background:var(--paper);padding:8px 18px;width:100%;font-size:16px}
+.calc input{accent-color:var(--ink);width:100%;min-height:50px}
+.calc output{font:italic 400 clamp(1.7rem,3vw,2.3rem)/1.4 var(--serif)}
+@media (max-width:800px){.cols{grid-template-columns:1fr}}
+@media (max-width:560px){.calc{grid-template-columns:1fr}}
+
+/* ───── Phút lặng, hỏi đáp, chân trang ───── */
+.pause{text-align:center}
+.pause p{margin-inline:auto;color:var(--mist)}
+.pause .btn{margin-top:20px}
+.faq{max-width:800px;margin-inline:auto}
+.faq details{border-color:var(--line)}
+.faq details p{color:var(--mist)}
+footer{border-top:1px solid var(--line);padding-block:96px calc(120px + env(safe-area-inset-bottom,0px))}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px}
+.foot>*{min-width:0;overflow-wrap:anywhere}
+.foot .mark{font-size:4.8rem;margin-bottom:34px}
+.foot ul{list-style:none;padding:0;margin:14px 0 0;color:var(--mist)}
+.foot li a{display:inline-block;padding-block:6px;text-decoration:none}
+.foot li a:hover{color:var(--ember)}
+.foot p{color:var(--mist)}
+@media (max-width:720px){.foot{grid-template-columns:1fr}}
+
+/* ───── Giỏ hàng & Hộp thoại Một phút lặng ───── */
+dialog{border:0;padding:0;background:var(--bg-2);color:var(--ivory)}
+dialog::backdrop{background:rgba(8,8,12,.75);backdrop-filter:blur(4px)}
+#cart{margin:0 0 0 auto;width:min(500px,100%);max-width:100%;height:100%;max-height:100%}
+.drawer{padding:calc(24px + env(safe-area-inset-top,0px)) var(--gr) calc(40px + env(safe-area-inset-bottom,0px)) var(--gl)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding-block:20px;border-bottom:1px solid var(--line)}
+.item .sum{text-align:right;font-variant-numeric:tabular-nums}
+.item .qty{justify-self:start}
+.item .link{justify-self:end}
+.total{display:flex;justify-content:space-between;font:400 1.75rem var(--serif);margin-top:22px}
+.order{display:grid;gap:18px;margin-top:32px}
+.order label{display:grid;gap:6px;font-size:.86rem}
+.order input,.order textarea,.order select,.copybox{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:13px 14px;font-size:16px}
+.order .check{display:flex;gap:12px;align-items:flex-start}
+.order .check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--ember)}
+.hp{position:absolute;left:-9999px}
+.error{color:#ff9f8f;margin:0}
+.copybox{min-height:220px;font-size:14px;margin-bottom:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:rgba(18,19,24,.96);display:none}
+.bar .btn{width:100%}
+@media (max-width:720px){.bar.show{display:block}}
+
+.toast{position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--ivory);color:var(--bg);padding:12px 24px;border-radius:99px;width:max-content;max-width:calc(100% - 32px);text-align:center;font-size:.86rem}
+
+#quiet{width:100%;max-width:100%;height:100%;max-height:100%;background:#0c0d11;text-align:center}
+.quiet-in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px}
+.quiet-in svg{width:min(240px,60vw);height:auto;overflow:visible}
+.quiet-in .orb{transform-box:fill-box;transform-origin:center;animation:orb 10s ease-in-out infinite}
+@keyframes orb{0%,100%{transform:scale(.72);opacity:.55}40%{transform:scale(1.15);opacity:1}}
+.quiet-in .say{font:italic 400 2rem var(--serif);margin:0;min-height:1.6em}
+.quiet-actions{display:flex;gap:24px;align-items:center;margin-top:8px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .intro{height:auto}.stage{position:relative}.hint{display:none}
+  .lit span{opacity:1}
+}
+</style>
+<noscript><style>.intro{display:none}</style><p style="padding:20px">Vui lòng bật JavaScript để xem sản phẩm và đặt hàng.</p></noscript>
+
+<div class="grain"></div>
+<div class="cursor-aura" id="cursorAura"></div>
+
+<!-- ═════════ MÀN MỞ ĐẦU: bóng tối, que diêm, ánh lửa soi dần bức tranh ═════════ -->
+<div class="intro" id="intro">
+  <div class="stage" id="stage">
+    <svg id="art" viewBox="0 0 600 640" role="img" aria-label="Tranh vẽ tay hũ nến Lặng, sáng dần khi được thắp bằng que diêm"></svg>
+    <div class="caption">
+      <div data-cap><span class="mark" role="img" aria-label="lặng">l<i>ă</i>ng</span><p>Nến thơm đổ tay tại Hà Nội</p></div>
+      <p class="line" data-cap>Quẹt một que diêm.</p>
+      <p class="line" data-cap>Chờ bấc bắt lửa.</p>
+      <p class="line" data-cap>Rồi lặng.</p>
+    </div>
+    <div class="hint" id="hint">Cuộn xuống để thắp nến</div>
+    <button class="skip" id="skip" type="button">Bỏ qua</button>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#intro" title="Về màn thắp nến"><span class="mark" role="img" aria-label="lặng">l<i>ă</i>ng</span></a>
+    <nav class="nav" id="nav" aria-label="Mục chính">
+      <a href="#mui-huong">Mùi hương</a>
+      <a href="#cau-chuyen">Câu chuyện</a>
+      <a href="#nguyen-lieu">Nguyên liệu</a>
+      <a href="#huong-dan">Cách đốt</a>
+      <a href="#an-toan">An toàn</a>
+      <a href="#ket-noi">Liên hệ</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Mục lục</button>
+    <button class="cart-btn" type="button" data-open-cart>Giỏ hàng <span id="count">0</span></button>
+  </div>
+  <div class="wick-progress" id="wickProgress"></div>
+</header>
+
+<main>
+<!-- ═════════ MÙI HƯƠNG: KÉO XUỐNG XEM TỪNG MÙI NỐI TIẾP ═════════ -->
+<section class="collection" id="mui-huong">
+  <div class="wrap">
+    <div class="intro-text">
+      <h2>Chọn một khoảng lặng<br>cho tối nay</h2>
+      <p>Sáp dừa và sáp đậu nành, bấc cotton nguyên mộc, đổ tay theo mẻ nhỏ. Cuộn xuống để khám phá từng mùi hương.</p>
+    </div>
+
+    <!-- Danh sách cả 4 mùi hiển thị nối tiếp nhau -->
+    <div class="scents-flow" id="scents"></div>
+
+    <div class="prices" id="bang-gia">
+      <h3>Bảng giá</h3>
+      <p class="muted">Bấm vào giá để thêm một hũ vào giỏ.</p>
+      <div class="table-wrap"><table id="priceTable"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ✏️ [SỬA-6] CÂU CHUYỆN ═════════ -->
+<section class="story block" id="cau-chuyen">
+  <div class="wrap">
+    <h2>Chuyện của Lặng</h2>
+    <p class="lit" id="lit">Có những ngày dài đến mức điều ta cần nhất chỉ là vài phút không ai gọi tên. Lặng làm nến cho những phút ấy: một ngọn lửa nhỏ, một mùi hương chậm, và bạn không cần làm gì thêm.</p>
+    <div class="aside">
+      <p>Chúng tôi làm nến theo mẻ nhỏ ở Hà Nội. Mỗi hũ được đổ bằng tay và mang mã lô riêng, để bạn biết mình đang thắp mẻ nến nào.</p>
+      <p>Cái tên Lặng là lời nhắc: không phải buổi tối nào cũng cần được lấp đầy.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Phối sáp</h3><p>Sáp dừa và sáp đậu nành, 100% thực vật. Không pha paraffin.</p></li>
+      <li><h3>Hoà hương</h3><p>Tinh dầu theo chuẩn an toàn IFRA, phối thành ba tầng hương.</p></li>
+      <li><h3>Đổ tay</h3><p>Đặt bấc cotton chưa tẩy trắng, rót sáp vào từng hũ theo mẻ nhỏ.</p></li>
+      <li><h3>Hoàn thiện</h3><p>Dán tem giấy kraft, lót giấy tổ ong, đóng hộp carton mộc.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════════ ✏️ [SỬA-7] NGUYÊN LIỆU, BAO BÌ ═════════ -->
+<section class="trust block" id="nguyen-lieu">
+  <div class="wrap">
+    <h2>Trong mỗi hũ nến</h2>
+    <ul class="pledge">
+      <li><b>100%</b><h3>Sáp thực vật</h3><p>Phối từ sáp dừa (coconut wax) và sáp đậu nành (soy wax). Không pha paraffin gốc dầu mỏ.</p></li>
+      <li><b>0</b><h3>Lõi chì, lõi kẽm</h3><p>Bấc cotton nguyên mộc, chưa tẩy trắng.</p></li>
+      <li><b>IFRA</b><h3>Tinh dầu theo chuẩn an toàn</h3><p>Theo tiêu chuẩn của Hiệp hội Hương liệu Quốc tế. Không chứa paraben và phthalate.</p></li>
+      <li><b>5 mm</b><h3>Độ dài bấc nên giữ</h3><p>Cắt bấc trước mỗi lần đốt và tránh gió để nến cháy đều, hạn chế muội khói đen.</p></li>
+    </ul>
+    <div class="duo">
+      <div>
+        <h3>Dung tích và thời gian đốt</h3>
+        <dl id="sizeSpecs"></dl>
+        <p class="muted" style="margin-top:14px">Thời gian đốt là ước tính, thay đổi theo bấc, gió và thời gian mỗi lần đốt.</p>
+        <h3 style="margin-top:44px">Hộp và tem</h3>
+        <dl>
+          <div><dt>Hộp carton mộc, phủ bì</dt><dd>8 × 8 × 10 cm</dd></div>
+          <div><dt>Lọt lòng</dt><dd>khoảng 7,4 × 7,4 × 9,4 cm</dd></div>
+          <div><dt>Lớp bảo vệ</dt><dd>Giấy tổ ong</dd></div>
+          <div><dt>Tem giấy kraft trên hũ</dt><dd>5,5 × 7,5 cm</dd></div>
+        </dl>
+      </div>
+      <div class="batch">
+        <h3>Tra cứu mẻ nến</h3>
+        <p class="muted">Nhập mã lô in trên sản phẩm của bạn.</p>
+        <form id="batchForm">
+          <label class="hp" for="batchInput">Mã lô</label>
+          <input id="batchInput" value="CD00016" autocomplete="off">
+          <button class="btn solid" type="submit">Tra cứu</button>
+        </form>
+        <div id="batchResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ✏️ [SỬA-8] HƯỚNG DẪN SỬ DỤNG VÀ AN TOÀN ═════════ -->
+<section class="leaflet block">
+  <div class="wrap">
+    <h2>Trước khi thắp</h2>
+    <p class="muted">Nến là lửa thật. Xin đọc qua một lần.</p>
+    <div class="cols">
+      <div id="huong-dan">
+        <h3>Cách đốt nến</h3>
+        <details open><summary>Lần đốt đầu tiên</summary><ol>
+          <li>Đặt hũ trên mặt phẳng, chịu nhiệt, tránh gió.</li>
+          <li>Đốt đến khi lớp sáp trên cùng chảy đều tới sát thành hũ, thường mất 2 đến 3 giờ.</li>
+          <li>Không tắt giữa chừng. Mặt sáp chảy đều ngay lần đầu giúp hạn chế lõm giữa về sau.</li>
+          <li>Không đốt quá 4 giờ liên tục.</li></ol></details>
+        <details><summary>Mỗi lần thắp</summary><ol>
+          <li>Cắt bấc còn khoảng 5 mm, bỏ phần muội đầu bấc.</li>
+          <li>Lấy sạch que diêm, vụn bấc rơi trên mặt sáp.</li>
+          <li>Châm lửa bằng diêm dài hoặc bật lửa cổ dài.</li>
+          <li>Mỗi lần đốt 1 đến 4 giờ, để hũ nguội hẳn (ít nhất 2 giờ) trước khi đốt lại.</li>
+          <li>Nếu lửa cao, chập chờn hoặc có khói đen: tắt nến, đợi nguội, cắt bấc, chuyển chỗ tránh gió.</li></ol></details>
+        <details><summary>Tắt nến và bảo quản</summary><ul>
+          <li>Dùng chụp tắt nến, hoặc que kim loại nhúng bấc vào sáp lỏng rồi dựng thẳng lại. Hạn chế thổi mạnh vì sáp nóng có thể bắn.</li>
+          <li>Chờ sáp đông hẳn mới di chuyển hũ.</li>
+          <li>Ngừng đốt khi sáp còn khoảng 1 cm.</li>
+          <li>Cất nơi khô mát, tránh nắng. Sáp thực vật có thể nổi vân trắng hoặc rịn nhẹ khi đổi nhiệt độ.</li>
+          <li>Bị lõm giữa: quấn giấy bạc quanh miệng hũ, chừa lỗ ở giữa, đốt dưới sự trông coi đến khi mặt sáp phẳng lại.</li></ul></details>
+        <details><summary>Khi hũ đã dùng hết</summary><ul>
+          <li>Chỉ làm sạch khi hũ đã nguội hoàn toàn.</li>
+          <li>Rửa sáp còn lại bằng nước ấm và xà phòng, không đổ sáp lỏng xuống cống.</li>
+          <li>Không nạp sáp và đốt lại nếu chưa biết hũ còn chịu nhiệt tốt.</li></ul></details>
+      </div>
+      <div id="an-toan">
+        <h3>An toàn và sức khoẻ</h3>
+        <details open><summary>Phòng cháy</summary><ul>
+          <li>Không để nến cháy khi không có người trông. Tắt nến trước khi ngủ hoặc ra khỏi phòng.</li>
+          <li>Cách rèm, giấy, sách, chăn gối và vật dễ cháy ít nhất 30 cm. Không đặt dưới kệ.</li>
+          <li>Để xa tầm tay trẻ em và thú cưng.</li>
+          <li>Tránh quạt, điều hoà thổi thẳng và cửa sổ có gió.</li>
+          <li>Các hũ nến cách nhau ít nhất 10 cm.</li>
+          <li>Không chạm hoặc di chuyển hũ khi đang cháy hay còn nóng.</li>
+          <li>Ngừng dùng nếu hũ bị nứt, mẻ.</li></ul></details>
+        <details><summary>Sức khoẻ và mùi hương</summary><ul>
+          <li>Đốt trong phòng thông thoáng, đúng diện tích gợi ý của từng mùi.</li>
+          <li>Người bị hen, dị ứng hương liệu, đau nửa đầu, phụ nữ mang thai, người chăm trẻ sơ sinh nên hỏi ý kiến bác sĩ trước khi dùng.</li>
+          <li>Nhà có thú cưng (nhất là mèo, chim): hỏi bác sĩ thú y, đốt ở nơi thú cưng có thể rời đi.</li>
+          <li>Nếu nhức đầu, chóng mặt, khó thở, ngứa mắt mũi: tắt nến, mở cửa, ra nơi thoáng khí.</li>
+          <li>Sáp nến và tinh dầu không dùng để ăn, uống hoặc bôi lên da.</li>
+          <li>Nến thơm không phải thuốc và không thay thế điều trị y tế.</li></ul></details>
+        <div class="urgent">
+          <h3>Khi có sự cố</h3>
+          <ul>
+            <li><b>Sáp bắt lửa:</b> không dội nước. Đám cháy còn nhỏ thì đậy kín bằng nắp kim loại. Lửa lan thì rời đi và gọi <b>114</b>.</li>
+            <li><b>Bỏng:</b> xả nước mát (không dùng đá) khoảng 20 phút. Bỏng rộng, phồng rộp nhiều hoặc ở mặt: gọi <b>115</b>.</li>
+            <li><b>Nuốt phải sáp, tinh dầu hoặc dính vào mắt:</b> liên hệ cơ sở y tế ngay. Với mắt, rửa nước sạch trong lúc chờ.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="calc">
+      <h3>Một hũ dùng được bao nhiêu buổi tối?</h3>
+      <label for="calcSize">Cỡ hũ<select id="calcSize"></select></label>
+      <label for="calcHours"><span>Mỗi buổi đốt <b id="calcH">2</b> giờ</span><input type="range" id="calcHours" min="1" max="4" step="1" value="2"></label>
+      <output id="calcOut" for="calcSize calcHours"></output>
+    </div>
+  </div>
+</section>
+
+<section class="pause block wrap">
+  <h2>Ngồi lại một phút</h2>
+  <p>Chưa có nến trong tay cũng được. Thắp ngọn lửa trên màn hình và thở chậm cùng nó.</p>
+  <button class="btn" type="button" id="quietBtn">Bắt đầu một phút lặng</button>
+</section>
+
+<section class="wrap" style="padding-bottom:140px">
+  <div class="faq">
+    <h2 style="margin-bottom:32px">Câu hỏi thường gặp</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+</main>
+
+<footer id="ket-noi">
+  <div class="wrap foot">
+    <div><span class="mark" role="img" aria-label="lặng">l<i>ă</i>ng</span><p>Nến thơm thủ công, đổ tay tại Hà Nội.<br>Thắp một ngọn, ở lại với mình một lúc.</p></div>
+    <div><h3>Theo dõi</h3><ul id="social"></ul></div>
+    <div><h3>Liên hệ</h3><ul id="contact"></ul><ul><li><a href="#intro">Xem lại màn thắp nến</a></li></ul></div>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><button class="btn solid" type="button" data-open-cart id="barBtn">Xem giỏ hàng</button></div>
+
+<dialog id="quiet" aria-label="Một phút lặng">
+  <div class="quiet-in">
+    <div id="quietArt"></div>
+    <p class="say" id="say" aria-live="polite"></p>
+    <p class="muted" id="left"></p>
+    <div class="quiet-actions">
+      <button class="link" type="button" id="fireSoundBtn">Bật tiếng lửa nến</button>
+      <button class="link" type="button" id="quietClose">Kết thúc</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="drawer">
+    <div class="drawer-head"><h3 id="cartTitle">Giỏ hàng</h3><button class="link" type="button" id="closeCart">Đóng</button></div>
+    <div id="cartBody">
+      <div id="items"></div>
+      <form class="order" id="orderForm" novalidate>
+        <h3>Thông tin nhận hàng</h3>
+        <label for="fName">Họ và tên<input id="fName" name="name" autocomplete="name" required></label>
+        <label for="fPhone">Số điện thoại<input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label for="fAddr">Địa chỉ nhận hàng<textarea id="fAddr" name="address" rows="2" autocomplete="street-address" required></textarea></label>
+        <label for="fPay">Thanh toán<select id="fPay" name="payment"></select></label>
+        <label for="fNote">Ghi chú (không bắt buộc)<textarea id="fNote" name="note" rows="2" placeholder="Lời nhắn tặng, giờ nhận hàng"></textarea></label>
+        <label class="hp" aria-hidden="true">Bỏ trống ô này<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check" for="fAgree"><input type="checkbox" id="fAgree" name="agree"><span>Tôi đồng ý để Lặng dùng thông tin trên để xác nhận và giao đơn hàng.</span></label>
+        <p class="error" id="formError" role="alert" hidden></p>
+        <button class="btn solid" type="submit" id="submitBtn">Đặt hàng</button>
+      </form>
+    </div>
+    <div id="done" hidden></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* Chặn trình duyệt nhớ vị trí cuộn cũ khi reload trên mobile */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+/* ╔═══════════════════════════════════════════════════════╗
+   ║  ✏️ [SỬA-1] THÔNG TIN CỬA HÀNG                         ║
+   ╚═══════════════════════════════════════════════════════╝ */
+const SHOP = {
+  phone:   "",   // ví dụ "0912 345 678"
+
+  zalo:    "0338251604",   // ví dụ "https://zalo.me/0912345678"
+
+  email:   "contact.langsupport@gmail.com",   // ví dụ "xinchao@langscent.com"
+
+  address: "Đống Đa,Hà Nội",
+
+  social: [
+    { name: "Facebook",  url: "https://www.facebook.com/profile.php?id=61596957200479" },
+    { name: "Instagram", url: "https://www.instagram.com/lang.scent" },
+    { name: "TikTok",    url: "https://www.tiktok.com/@lang.scent" },
+    { name: "Shopee",    url: "" }
+  ],
+
+  // Dán link Google Apps Script (https://script.google.com/macros/s/.../exec) vào đây để tự nhận đơn về Google Sheet
+  orderEndpoint: "",
+
+  payments: ["Thanh toán khi nhận hàng (COD)", "Chuyển khoản sau khi shop xác nhận"],
+  shippingFee: null,   // ví dụ 30000. null = "shop báo khi xác nhận đơn"
+  freeShipFrom: null   // ví dụ 500000. null = không áp dụng
+};
+
+/* ✏️ [SỬA-2] CỠ HŨ */
+const SIZES = {
+  lon: { label: "Hũ lớn 175g", short: "175g", oz: "6.2 oz", burn: [35, 40], price: 240000 },
+  nho: { label: "Hũ nhỏ 100g", short: "100g", oz: "3.5 oz", burn: [20, 24], price: 165000 }
+};
+
+/* ╔═══════════════════════════════════════════════════════╗
+   ║  ✏️ [SỬA-3] DANH SÁCH 4 MÙI HƯƠNG & ĐƯỜNG DẪN ẢNH      ║
+   ║  - lon  : đường dẫn ảnh hũ 175g                       ║
+   ║  - nho  : đường dẫn ảnh hũ 100g                       ║
+   ║  - burn : đường dẫn ảnh chụp lúc đốt / chi tiết tem   ║
+   ╚═══════════════════════════════════════════════════════╝ */
+const PRODUCTS = [
+  {
+    id: "rose-oud", art: "rose", name: "Rose Oud", badge: "Bán chạy nhất",
+    family: "Woody, Oriental, Deep",
+    light: "#b4596a",
+    photos: {
+      lon:  "anh/rose-oud-175.jpg",
+      nho:  "anh/rose-oud-100.jpg",
+      burn: "anh/rose-oud-burn.jpg"
+    },
+    soldOut: false,
+    moment: "Tĩnh tâm sau một ngày mệt",
+    story: "Trầm ấm, sâu lắng như gỗ cũ quyện cánh hồng khô sau mưa. Dành cho buổi tối bạn muốn tĩnh tâm sau một ngày mệt mỏi.",
+    strength: 4, strengthText: "Đậm vừa", room: "15 – 25 m²",
+    top:   "Hoa hồng Damask, tiêu hồng, cam Bergamot",
+    heart: "Gỗ trầm hương (Oud), praline",
+    base:  "Hổ phách ấm (Warm Amber), gỗ đàn hương"
+  },
+  {
+    id: "tea-forest", art: "tea", name: "Tea Forest", badge: "",
+    family: "Green, Herbal, Woodsy",
+    light: "#6f9a7c",
+    photos: {
+      lon:  "anh/tea-forest-175.jpg",
+      nho:  "anh/tea-forest-100.jpg",
+      burn: "anh/tea-forest-burn.jpg"
+    },
+    soldOut: false,
+    moment: "Đọc sách, làm việc cần tập trung",
+    story: "Thanh khiết, xanh mát mùi lá trà non, rêu ẩm và rừng thông sớm. Dành cho lúc đọc sách hay làm việc cần tập trung.",
+    strength: 3, strengthText: "Dịu nhẹ", room: "12 – 20 m²",
+    top:   "Lá trà trắng tươi, vỏ cam Bergamot, bạc hà nhẹ",
+    heart: "Lá thông non, hoa nhài trắng",
+    base:  "Gỗ tuyết tùng (Cedarwood), rêu sồi (Oakmoss), cỏ Vetiver"
+  },
+  {
+    id: "warm-amber", art: "amber", name: "Warm Amber", badge: "",
+    family: "Amber, Spicy, Balsamic",
+    light: "#d0893c",
+    photos: {
+      lon:  "anh/warm-amber-175.jpg",
+      nho:  "anh/warm-amber-100.jpg",
+      burn: "anh/warm-amber-burn.jpg"
+    },
+    soldOut: false,
+    moment: "Thư giãn trong tối mưa",
+    story: "Nhựa hổ phách và vani mộc ủ ấm trong ánh đèn vàng — một góc trú ẩn dịu dàng cho những tối gió lạnh.",
+    strength: 4, strengthText: "Ấm áp", room: "15 – 25 m²",
+    top:   "Tobacco (lá thuốc), quýt vàng, quế chi nhẹ",
+    heart: "Nhựa hổ phách vàng (Golden Amber), hoa Labdanum",
+    base:  "Quả vani Madagascar, nhựa cánh kiến trắng (Benzoin), Cedarwood"
+  },
+  {
+    id: "bulgarian-rose", art: "rose", name: "Bulgarian Rose", badge: "Mẻ giới hạn",
+    family: "Floral, Dewy, Soft Musk",
+    light: "#c4747e",
+    prices: { lon: 250000, nho: 175000 },
+    photos: {
+      lon:  "anh/bulgarian-rose-175.jpg",
+      nho:  "anh/bulgarian-rose-100.jpg",
+      burn: "anh/bulgarian-rose-burn.jpg"
+    },
+    soldOut: true,
+    moment: "Thanh tao, nhẹ nhàng buổi sớm",
+    story: "Không phải mùi hoa hồng phấn nồng gắt, Bulgarian Rose giữ trọn nét mộc mạc của đóa hồng sớm mai còn đọng sương trên lá xanh.",
+    strength: 3, strengthText: "Thanh thoát", room: "12 – 20 m²",
+    top:   "Sương sớm, lá xanh nghiền nhẹ, quả vải tươi",
+    heart: "Hoa hồng Bulgaria, hoa mẫu đơn trắng, phong lữ",
+    base:  "Xạ hương trắng thanh khiết, gỗ tuyết tùng mềm"
+  }
+];
+
+/* ✏️ [SỬA-4] MÃ LÔ */
+const BATCHES = {
+  "CD00016": {
+    "Trạng thái": "Mẻ đang bán",
+    "Nơi sản xuất": "Hà Nội, đổ tay mẻ nhỏ",
+    "Sáp": "100% thực vật (dừa và đậu nành)",
+    "Bấc": "Cotton chưa tẩy trắng",
+    "Tinh dầu": "Chuẩn IFRA"
+  }
+};
+
+/* ✏️ [SỬA-5] CÂU HỎI THƯỜNG GẶP */
+const FAQ = [
+  ["Nên chọn hũ 175g hay 100g?", "Hũ 175g đốt được khoảng 35 đến 40 giờ, hợp nếu bạn thắp thường xuyên cho phòng 15–25 m². Hũ 100g đốt khoảng 20 đến 24 giờ, hợp cho bàn làm việc, thử mùi mới hoặc làm quà."],
+  ["Nến có chứa paraffin không?", "Không. Sáp là 100% sáp thực vật, phối từ sáp dừa và sáp đậu nành, không sinh muội khói đen độc hại."],
+  ["Phòng của tôi nên dùng mùi nào?", "Rose Oud và Warm Amber tỏa đậm vừa, hợp phòng 15 đến 25 m². Tea Forest và Bulgarian Rose dịu nhẹ, hợp phòng 12 đến 20 m²."],
+  ["Mặt nến có vân trắng, có phải hàng lỗi?", "Đó thường là hiện tượng tự nhiên (frosting) của sáp thực vật nguyên chất khi nhiệt độ thay đổi. Nếu hũ bị nứt vỡ khi vận chuyển, Lặng đổi mới miễn phí 100%."],
+  ["Đặt hàng thế nào?", "Chọn mùi, cỡ hũ và số lượng, mở giỏ hàng rồi điền thông tin nhận hàng. Lặng liên hệ xác nhận đơn và phí giao hàng trong ngày."]
+];
+
+/* ═════════ PHẦN XỬ LÝ HỆ THỐNG ═════════ */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => n.toLocaleString("vi-VN") + "đ";
+const priceOf = (p, s) => (p.prices && p.prices[s]) || SIZES[s].price;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Quầng sáng đi theo chuột trên máy tính */
+const cursorAura = $("#cursorAura");
+if (matchMedia("(pointer: fine)").matches && cursorAura) {
+  addEventListener("mousemove", e => {
+    cursorAura.style.left = e.clientX + "px";
+    cursorAura.style.top = e.clientY + "px";
+  }, { passive: true });
+}
+
+/* ───── Bút vẽ tay phác hoạ (hiển thị khi chưa có ảnh thật) ───── */
+let rand;
+const seed = s => { rand = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; };
+function spline(pts, step = 7) {
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i - 1] || pts[i], b = pts[i], c = pts[i + 1], d = pts[i + 2] || c;
+    const n = Math.max(2, Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) / step));
+    for (let k = 0; k < n; k++) {
+      const t = k / n;
+      out.push([0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t)));
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+function ink(pts, { w = 1.6, o = .9, j = 1.1, echo = true } = {}) {
+  const one = (wid, op, jit) => {
+    const p = spline(pts), n = p.length - 1, A = rand() * 6.28, B = rand() * 6.28, f = 1.5 + rand() * 2, L = [], R = [];
+    p.forEach(([x, y], i) => {
+      const t = i / n, a = p[Math.max(0, i - 1)], b = p[Math.min(n, i + 1)], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      const nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len;
+      const off = Math.sin(t * f * 3 + A) * jit * .7 + Math.sin(t * f * 9 + B) * jit * .25;
+      const h = wid / 2 * (.18 + .82 * Math.pow(Math.sin(Math.PI * (.04 + t * .92)), .6)) * (1 + .22 * Math.sin(t * 11 + B));
+      L.push((x + nx * (off + h)).toFixed(1) + " " + (y + ny * (off + h)).toFixed(1));
+      R.push((x + nx * (off - h)).toFixed(1) + " " + (y + ny * (off - h)).toFixed(1));
+    });
+    return `<path d="M${L.join("L")}L${R.reverse().join("L")}Z" opacity="${op.toFixed(2)}"/>`;
+  };
+  return one(w, o, j) + (echo ? one(w * .45, o * .45, j * 2.4) : "");
+}
+const line = (x1, y1, x2, y2, o) => ink([[x1, y1], [(x1 + x2) / 2, (y1 + y2) / 2], [x2, y2]], o);
+function oval(cx, cy, rx, ry, a0 = 0, a1 = 360, opt, rot = 0) {
+  const n = Math.max(5, Math.ceil(Math.abs(a1 - a0) / 22)), c = Math.cos(rot * Math.PI / 180), s = Math.sin(rot * Math.PI / 180);
+  return ink(Array.from({ length: n + 1 }, (_, i) => {
+    const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180, x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+    return [cx + x * c - y * s, cy + x * s + y * c];
+  }), opt);
+}
+const thin = (o = .5, w = .9) => ({ w, o, echo: false, j: .6 });
+
+function jar(title, sub) {
+  let s = oval(300, 300, 96, 15, -190, 182, { w: 2.2 }) + oval(300, 303, 89, 11, 20, 340, thin(.4)) +
+    ink([[204, 300], [204, 380], [205, 470], [207, 522], [218, 540], [250, 549]], { w: 2.4 }) +
+    ink([[396, 300], [396, 380], [395, 470], [393, 522], [382, 540], [350, 549]], { w: 2.4 }) +
+    oval(300, 536, 84, 18, 8, 172, { w: 2.2 }) + oval(300, 526, 91, 16, 20, 160, thin(.35)) +
+    oval(300, 332, 93, 13, -3, 183, { w: 1.3, o: .7 }) + oval(300, 332, 93, 12, 190, 350, thin(.25));
+  for (let i = 0; i < 30; i++) { const x = 344 + i * 1.65, t = i / 30; s += line(x, 352 + rand() * 40 - t * 12, x - 10, 430 + rand() * 80 + t * 30, thin(.1 + t * .5, .8)); }
+  for (let i = 0; i < 12; i++) s += line(372 + i * 1.7, 440 + rand() * 30, 388 + i * .8, 500 + rand() * 25, thin(.35, .7));
+  for (let i = 0; i < 6; i++) s += line(212 + i * 3.4, 356 + i * 9 + rand() * 20, 213 + i * 3.4, 500 - i * 16, thin(.34 - i * .04, .8));
+  s += line(248, 371, 353, 370, { w: 1.2, o: .75 }) + line(352, 368, 353, 495, { w: 1.2, o: .75 }) + line(355, 493, 247, 494, { w: 1.2, o: .75 }) + line(248, 496, 247, 369, { w: 1.2, o: .75 }) +
+    line(285, 441, 315, 441, thin(.6)) + ink([[300, 333], [298, 320], [299, 307], [303, 293]], { w: 3.6, j: .4 }) +
+    line(96, 552, 214, 550, thin(.45, 1.2)) + line(388, 551, 520, 554, thin(.45, 1.2));
+  for (let i = 0; i < 44; i++) { const x = 214 + i * 5.2 + rand() * 6, y = 553 + rand() * 12; s += line(x, y, x + 14 + rand() * 26, y + 1 + rand() * 5, thin(.12 + rand() * .3, .8)); }
+  return `${s}<text x="300" y="421" font-size="34" letter-spacing="3">lăng</text><circle cx="${300 - 7.5}" cy="430" r="2.3" fill="#eaa75c"/>
+    <text x="300" y="464" font-size="${title.length > 12 ? 12 : 14.5}">${esc(title)}</text><text x="300" y="483" font-size="10" opacity=".7">${esc(sub)}</text>`;
+}
+
+function leaf(x, y, len, ang, wide = .27, teeth = false) {
+  const r = ang * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r), P = (t, o) => [x + ux * len * t - uy * o * len, y + uy * len * t + ux * o * len];
+  const side = k => { const q = [P(0, 0)]; for (let i = 1; i < 9; i++) { const t = i / 9; q.push(P(t, k * wide * Math.sin(Math.PI * Math.pow(t, .85)) * (teeth && i % 2 ? .86 : 1))); } q.push(P(1, .03)); return ink(q, { w: 1.4, j: .5, echo: false }); };
+  let s = side(1) + side(-1) + ink([P(-.12, 0), P(.4, .03), P(.9, .02)], thin(.6));
+  for (let i = 1; i < 5; i++) { const t = i / 6; s += ink([P(t, .015), P(t + .1, wide * .35), P(t + .17, wide * .62)], thin(.35, .7)) + ink([P(t, .015), P(t + .1, -wide * .32), P(t + .17, -wide * .58)], thin(.35, .7)); }
+  return s;
+}
+function rose(x, y, r) {
+  let s = ink([[x - 3, y + 2], [x - 5, y - 5], [x + 3, y - 8], [x + 9, y - 1], [x + 3, y + 8], [x - 9, y + 5]], { w: 1.5 });
+  [[.34, 150, 400], [.46, -30, 200], [.58, 80, 285], [.7, 220, 430], [.82, -60, 130], [.88, 100, 250]].forEach(([k, a, b], i) =>
+    s += oval(x + (i % 2 ? 3 : -3), y + (i % 3) * 2, r * k, r * k * .78, a, b, { w: 1.5, j: 1.3 }, i * 17 - 20));
+  [[-1, .05], [-.35, .85], [.8, .55], [.95, -.35]].forEach(([dx, dy]) => s += ink([
+    [x + dx * r * .75 - dy * r * .55, y + dy * r * .65 + dx * r * .45], [x + dx * r * 1.15, y + dy * r * .98], [x + dx * r * .75 + dy * r * .55, y + dy * r * .65 - dx * r * .45]], { w: 1.4 }));
+  for (let i = 0; i < 14; i++) { const a = .3 + i * .12; s += line(x + Math.cos(a) * r * .5, y + Math.sin(a) * r * .42, x + Math.cos(a) * r * .82, y + Math.sin(a) * r * .68, thin(.3, .7)); }
+  return s;
+}
+const BOTANY = {
+  rose: () => rose(158, 505, 58) + ink([[190, 552], [140, 575], [88, 566]], {}) + leaf(148, 566, 76, 158, .28, true) + leaf(120, 495, 66, 215, .3, true) +
+    leaf(190, 566, 62, 22, .3, true) + oval(430, 568, 22, 9, 0, 330, {}, -15) + oval(472, 556, 17, 8, 40, 380, {}, 28) +
+    line(400, 590, 530, 566, { w: 5, o: .7 }) + line(404, 600, 526, 579, { w: 2 }) + line(418, 590, 514, 573, thin(.5)),
+  tea: () => { let s = ink([[96, 590], [150, 520], [160, 440], [138, 350], [150, 300]], { w: 2.2 });
+    [[133, 540, 66, 195], [150, 515, 74, -22], [159, 468, 70, 208], [160, 440, 80, -40], [146, 388, 62, 216], [140, 355, 66, -55], [150, 305, 46, -88]].forEach(l => s += leaf(...l, .27, true));
+    s += ink([[516, 590], [466, 520], [444, 440], [458, 360]], { w: 2 });
+    for (let i = 0; i < 38; i++) { const p = spline([[510, 582], [466, 520], [444, 440], [458, 360]], 3), [x, y] = p[Math.floor(i / 38 * (p.length - 1))];
+      s += line(x, y, x + (i % 2 ? 44 : -34) * (1 - i / 80), y - 20 - rand() * 18, thin(.75, 1.2)); }
+    return s; },
+  amber: () => { let s = oval(140, 520, 52, 52, 0, 365, { w: 2 }) + oval(140, 520, 43, 43, 10, 370, thin(.7)) + oval(140, 520, 7, 7);
+    for (let a = 10; a < 370; a += 40) { const c = Math.cos(a * Math.PI / 180), d = Math.sin(a * Math.PI / 180); s += line(140 + 8 * c, 520 + 8 * d, 140 + 42 * c, 520 + 42 * d, thin(.7, 1.1));
+      for (let k = 1; k < 4; k++) { const b = (a + k * 10) * Math.PI / 180; s += line(140 + 18 * Math.cos(b), 520 + 18 * Math.sin(b), 140 + (30 + rand() * 9) * Math.cos(b), 520 + (30 + rand() * 9) * Math.sin(b), thin(.3, .7)); } }
+    s += ink([[176, 578], [260, 600], [360, 592], [438, 568]], { w: 5, o: .75 }) + ink([[160, 592], [250, 614], [350, 610], [456, 590]], { w: 3, o: .6 });
+    [[470, 535, 24, -35], [505, 562, 25, 25], [455, 578, 21, 75]].forEach(([x, y, r, a]) => s += oval(x, y, r, r * .52, 0, 372, {}, a) + oval(x, y, r, r * .18, 180, 365, thin(.6), a) + oval(x, y - 2, r * .8, r * .35, 190, 350, thin(.35), a));
+    return s; }
+};
+
+let gid = 0;
+function flame() {
+  const g = "fl" + (++gid);
+  return `<defs><radialGradient id="${g}h"><stop offset="0" stop-color="#ffc77a" stop-opacity=".55"/><stop offset=".3" stop-color="#e8944a" stop-opacity=".16"/><stop offset="1" stop-color="#e8944a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${g}o" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5566b8" stop-opacity=".5"/><stop offset=".16" stop-color="#e0762c" stop-opacity=".85"/><stop offset=".55" stop-color="#ffbd55"/><stop offset="1" stop-color="#e8762a" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${g}c" cx=".5" cy=".68" r=".6"><stop offset="0" stop-color="#fffdf2"/><stop offset=".55" stop-color="#ffedba" stop-opacity=".95"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient></defs>
+    <circle cy="-30" r="120" fill="url(#${g}h)"/>
+    <g class="flame"><path d="M0 4C-17 2-20-18-13-34C-7-48-1-62 1-90C8-66 21-48 19-27C18-9 12 3 0 4Z" fill="url(#${g}o)" style="filter:blur(1.1px)"/>
+    <path d="M0 0C-9-1-11-14-7-25C-3-35 0-43 1-55C5-40 12-30 11-18C10-7 7 0 0 0Z" fill="url(#${g}c)" style="filter:blur(.6px)"/>
+    <ellipse cy="-1" rx="6" ry="7" fill="#6f83d8" opacity=".5" style="filter:blur(2px)"/></g>`;
+}
+
+function sketch(p, size) {
+  seed([...p.id].reduce((t, c) => t + c.charCodeAt(0), 31));
+  const sKey = SIZES[size] ? size : "lon";
+  const k = sKey === "nho" ? .84 : 1, id = "m" + (++gid);
+  const drawing = `<g transform="translate(${300 * (1 - k)} ${550 * (1 - k)}) scale(${k})">${jar(p.name, SIZES[sKey].short)}</g>${p.art && BOTANY[p.art] ? BOTANY[p.art]() : ""}`;
+  const fy = 550 + (292 - 550) * k;
+  return `<svg viewBox="60 150 480 480" role="img" aria-label="Tranh vẽ tay nến ${esc(p.name)}">
+    <defs><radialGradient id="${id}g" cx="300" cy="${fy}" r="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".88"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></radialGradient>
+    <mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="700"><rect width="600" height="700" fill="url(#${id}g)"/></mask></defs>
+    <g class="draw" mask="url(#${id})">${drawing}</g><g transform="translate(301 ${fy}) scale(${k})">${flame()}</g></svg>`;
+}
+
+/* Nạp ảnh thật cho từng mùi (đúng màu, đúng mùi, đúng cỡ hũ) */
+function loadPhoto(el, viewKey) {
+  const p = PRODUCTS.find(x => x.id === el.dataset.id);
+  const key = viewKey || el.dataset.view || "lon";
+  el.dataset.view = key;
+
+  const visualCol = el.parentElement;
+  const dotsWrap = visualCol.querySelector(".gallery-dots");
+  const hintEl = visualCol.querySelector(".photo-hint");
+
+  if (dotsWrap) {
+    $$("button", dotsWrap).forEach(b => b.classList.toggle("active", b.dataset.view === key));
+  }
+
+  const src = p.photos && p.photos[key];
+  if (!src) {
+    el.innerHTML = sketch(p, key);
+    if (hintEl) hintEl.textContent = "";
+    return;
+  }
+
+  el.innerHTML = sketch(p, key);
+
+  const img = new Image();
+  img.alt = `Nến thơm Lặng — ${p.name}`;
+  img.onload = () => {
+    if (el.dataset.view === key) {
+      el.replaceChildren(img);
+      if (hintEl) hintEl.textContent = "";
+    }
+  };
+  img.onerror = () => {
+    if (el.dataset.view === key) {
+      el.innerHTML = sketch(p, key);
+      if (hintEl) hintEl.textContent = `Chưa có ảnh thật — bỏ file vào: ${src}`;
+    }
+  };
+  img.src = src;
+}
+
+/* ───── Màn mở đầu ───── */
+seed(2024);
+const introJar = jar("nến thơm", "đổ tay tại Hà Nội") + BOTANY.rose();
+seed(77);
+const stick = line(8, -3, 260, -4, { w: 1.5 }) + line(8, 5, 260, 4, { w: 1.5 }) + line(260, -4, 260, 4, thin(.8)) + oval(0, 1, 12, 8, 0, 380, { w: 1.8 }) +
+  [-6, -2, 2, 6].map(x => line(x + 3, -4, x - 3, 6, thin(.8))).join("") + [0, 1, 2, 3].map(i => line(40 + i * 54, 2, 74 + i * 54, 1, thin(.4, .7))).join("");
+$("#art").innerHTML = `<defs><radialGradient id="soft"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <mask id="lightMask" maskUnits="userSpaceOnUse" x="-600" y="-500" width="1800" height="1600"><rect id="dim" x="-600" y="-500" width="1800" height="1600" fill="#fff" opacity=".44"/>
+  <circle id="mLight" r="0" fill="url(#soft)"/><circle id="cLight" cx="302" cy="255" r="0" fill="url(#soft)"/></mask></defs>
+  <g class="draw" mask="url(#lightMask)">${introJar}</g>
+  <g id="candle" transform="scale(0)">${flame()}</g>
+  <g id="match" opacity="0"><g class="draw" transform="rotate(-26)">${stick}</g><g id="mflame">${flame()}</g>
+  <path id="smoke" d="M0-8C-16-36 18-54 2-84S-16-136 6-170C18-190 0-206 8-226" fill="none" stroke="#a7a2a6" stroke-width="1" opacity="0"/></g>`;
+
+const intro = $("#intro"), stage = $("#stage"), caps = $$("[data-cap]"), header = $("#top"), wickProgress = $("#wickProgress"), words = [];
+$("#lit").innerHTML = $("#lit").textContent.trim().split(/\s+/).map(w => `<span>${esc(w)}</span>`).join(" ");
+words.push(...$$("#lit span"));
+const clamp = v => Math.min(1, Math.max(0, v));
+const ramp = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
+const attr = (id, k, v) => $("#" + id).setAttribute(k, v);
+
+function drawScroll() {
+  const docH = document.documentElement.scrollHeight - innerHeight;
+  if (wickProgress && docH > 0) wickProgress.style.width = `${clamp(scrollY / docH) * 100}%`;
+
+  const span = intro.offsetHeight - stage.offsetHeight;
+  const p = calm ? .72 : clamp(-intro.getBoundingClientRect().top / Math.max(1, span));
+  const come = ramp(p, .10, .43), leave = ramp(p, .55, .70);
+  const x = leave ? mix(306, 520, leave) : mix(760, 306, come);
+  const y = leave ? mix(290, 150, leave) : mix(110, 290, come);
+  const mf = ramp(p, .13, .19) * (1 - ramp(p, .61, .64)), lit = ramp(p, .42, .55);
+  attr("match", "transform", `translate(${x} ${y})`);
+  attr("match", "opacity", calm ? 0 : ramp(p, .07, .13) * (1 - ramp(p, .70, .77)));
+  attr("mflame", "transform", `scale(${mf * .55})`);
+  attr("smoke", "opacity", ramp(p, .62, .65) * (1 - ramp(p, .70, .76)) * .6);
+  attr("candle", "transform", `translate(302 292) scale(${lit})`);
+  attr("mLight", "cx", x); attr("mLight", "cy", y - 20); attr("mLight", "r", mf * 150 * (1 - lit));
+  attr("cLight", "r", lit * 190 + ramp(p, .52, .82) * 420);
+  attr("dim", "opacity", .44 - .26 * ramp(p, .06, .14));
+  const windows = [[-1, 0, .08, .14], [.16, .22, .34, .40], [.43, .48, .56, .61], [.66, .72, .9, .97]];
+  caps.forEach((el, i) => {
+    const [a, b, c, d] = windows[i];
+    el.style.opacity = calm ? (i ? 0 : 1) : (i ? ramp(p, a, b) : 1) * (1 - ramp(p, c, d));
+  });
+  $("#hint").style.opacity = 1 - ramp(p, .45, .55);
+  header.classList.toggle("show", intro.getBoundingClientRect().bottom <= 90);
+  const r = $("#lit").getBoundingClientRect(), n = clamp((innerHeight * .82 - r.top) / (r.height + innerHeight * .22)) * words.length;
+  words.forEach((w, i) => w.classList.toggle("on", i < n));
+}
+let queued = false;
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; drawScroll(); }); } };
+addEventListener("scroll", queue, { passive: true });
+addEventListener("resize", queue);
+$("#skip").addEventListener("click", () => $("#mui-huong").scrollIntoView({ behavior: "smooth" }));
+
+/* ───── Sản phẩm: Hiển thị nối tiếp cả 4 mùi (kéo xuống xem từng mùi) ───── */
+$("#scents").innerHTML = PRODUCTS.map((p, idx) => `
+  <article class="panel" id="mui-${p.id}" style="--item-light:${p.light || "#c98a45"}" data-light="${p.light || "#c98a45"}">
+    <div class="visual">
+      <div class="frame" data-id="${p.id}" data-view="lon"></div>
+      <div class="gallery-dots" data-gallery="${p.id}">
+        <button type="button" class="active" data-view="lon">Hũ 175g</button>
+        <button type="button" data-view="nho">Hũ 100g</button>
+        ${p.photos && p.photos.burn ? `<button type="button" data-view="burn">Khi thắp</button>` : ""}
+      </div>
+      <div class="photo-hint"></div>
+    </div>
+    <div class="panel-info">
+      <span class="scent-index">Mùi 0${idx + 1} / 0${PRODUCTS.length}</span>
+      <p class="moment">${esc(p.moment)}</p>
+      <h3 class="name">${esc(p.name)}</h3>
+      <p class="family">${esc(p.family)}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}</p>
+      <p class="story-line">${esc(p.story)}</p>
+      <ul class="notes" aria-label="Ba tầng hương">
+        <li><b>Hương đầu</b><span>${esc(p.top)}</span></li>
+        <li><b>Hương giữa</b><span>${esc(p.heart)}</span></li>
+        <li><b>Hương cuối</b><span>${esc(p.base)}</span></li>
+      </ul>
+      <dl class="facts">
+        <div><dt>Độ toả hương</dt><dd>${esc(p.strengthText)}<span class="meter" role="img" aria-label="${p.strength} trên 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= p.strength ? "on" : ""}"></i>`).join("")}</span></dd></div>
+        <div><dt>Không gian phù hợp</dt><dd>Phòng ${esc(p.room)}</dd></div>
+      </dl>
+      <form class="buy" data-id="${p.id}">
+        <fieldset class="sizes"><legend class="hp">Chọn cỡ hũ</legend>
+          ${Object.entries(SIZES).map(([k, s], i) => `<label><input type="radio" name="size-${p.id}" value="${k}" ${i ? "" : "checked"}><span><b>${money(priceOf(p, k))}</b><small>${esc(s.label)} (${s.oz})<br>Đốt khoảng ${s.burn[0]} – ${s.burn[1]} giờ</small></span></label>`).join("")}
+        </fieldset>
+        <div class="buy-row">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Bớt một">−</button><input name="qty" value="1" inputmode="numeric" aria-label="Số lượng"><button type="button" data-step="1" aria-label="Thêm một">+</button></div>
+          <button class="btn solid" type="submit" ${p.soldOut ? "disabled" : ""}>${p.soldOut ? "Tạm hết hàng" : "Thêm vào giỏ"}</button>
+        </div>
+      </form>
+      <p class="pack">Sáp thực vật, bấc cotton, tinh dầu chuẩn IFRA. Đóng hộp carton mộc 8×8×10 cm, lót giấy tổ ong.</p>
+    </div>
+  </article>`).join("");
+
+/* Nạp ảnh & tranh cho toàn bộ 4 mùi ngay khi tải trang */
+$$(".frame").forEach(f => loadPhoto(f, "lon"));
+
+/* Tự động đổi màu ánh sáng nền khi cuộn tới từng mùi */
+const lightObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const col = entry.target.dataset.light || "#c98a45";
+      $("#mui-huong").style.setProperty("--light", col);
+      document.documentElement.style.setProperty("--light", col);
+    }
+  });
+}, { rootMargin: "-35% 0px -35% 0px" });
+$$(".panel").forEach(panel => lightObserver.observe(panel));
+
+/* Chuyển góc ảnh khi bấm nút dưới khung ảnh hoặc đổi cỡ hũ */
+$("#scents").addEventListener("click", e => {
+  const gBtn = e.target.closest("[data-gallery] button");
+  if (!gBtn) return;
+  const frame = gBtn.closest(".visual").querySelector(".frame");
+  loadPhoto(frame, gBtn.dataset.view);
+});
+$("#scents").addEventListener("change", e => {
+  if (e.target.type !== "radio") return;
+  const frame = e.target.closest(".panel").querySelector(".frame");
+  loadPhoto(frame, e.target.value);
+});
+
+const fromHash = () => {
+  const id = location.hash.replace("#mui-", "");
+  const target = $("#mui-" + id);
+  if (target) target.scrollIntoView({ behavior: "smooth" });
+};
+fromHash();
+addEventListener("hashchange", fromHash);
+
+$("#priceTable").innerHTML = `<thead><tr><th scope="col">Mùi hương</th>${Object.values(SIZES).map(s => `<th scope="col">${esc(s.short)}</th>`).join("")}</tr></thead>
+  <tbody>${PRODUCTS.map(p => `<tr><th scope="row">${esc(p.name)}</th>${Object.keys(SIZES).map(k => `<td>${p.soldOut ? "Tạm hết" : `<button type="button" data-add="${p.id}|${k}" aria-label="Thêm ${esc(p.name)} ${SIZES[k].short} vào giỏ">${money(priceOf(p, k))}<b>+</b></button>`}</td>`).join("")}</tr>`).join("")}</tbody>`;
+$("#sizeSpecs").innerHTML = Object.values(SIZES).map(s => `<div><dt>${esc(s.label)} (${s.oz})</dt><dd>${s.burn[0]} – ${s.burn[1]} giờ</dd></div>`).join("");
+
+/* ───── Một phút lặng + Âm thanh lửa cháy lách tách ───── */
+const quiet = $("#quiet"), fireSoundBtn = $("#fireSoundBtn");
+let timer, audioCtx = null, crackleTimer = null, noiseNode = null;
+
+function toggleFireSound(forceOff = false) {
+  if (audioCtx || forceOff) {
+    if (crackleTimer) clearInterval(crackleTimer);
+    if (noiseNode) try { noiseNode.stop(); } catch (e) {}
+    if (audioCtx) try { audioCtx.close(); } catch (e) {}
+    audioCtx = null;
+    fireSoundBtn.textContent = "Bật tiếng lửa nến";
+    return;
+  }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  audioCtx = new AC();
+  const gain = audioCtx.createGain();
+  gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.16, audioCtx.currentTime + 1);
+  gain.connect(audioCtx.destination);
+
+  const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+  const data = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < data.length; i++) {
+    const w = Math.random() * 2 - 1;
+    data[i] = (last + 0.02 * w) / 1.02;
+    last = data[i];
+  }
+  noiseNode = audioCtx.createBufferSource();
+  noiseNode.buffer = buf; noiseNode.loop = true;
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = "lowpass"; filter.frequency.value = 300;
+  noiseNode.connect(filter); filter.connect(gain);
+  noiseNode.start();
+
+  crackleTimer = setInterval(() => {
+    if (!audioCtx || Math.random() > 0.42) return;
+    const osc = audioCtx.createOscillator(), cg = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(900 + Math.random() * 1600, audioCtx.currentTime);
+    cg.gain.setValueAtTime(0.025 * Math.random(), audioCtx.currentTime);
+    cg.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.03);
+    osc.connect(cg); cg.connect(gain);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.035);
+  }, 280);
+  fireSoundBtn.textContent = "Tắt tiếng lửa nến";
+}
+
+fireSoundBtn.addEventListener("click", () => toggleFireSound(false));
+$("#quietBtn").addEventListener("click", () => {
+  $("#quietArt").innerHTML = `<svg viewBox="-100 -150 200 200" aria-hidden="true"><g class="orb">${flame().replace('r="120"', 'r="100"')}</g><path d="M0 28Q-3 14 1 2" fill="none" stroke="#a7a2a6" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+  let t = 0;
+  const tick = () => {
+    const done = t >= 60;
+    $("#say").textContent = done ? "Cảm ơn bạn đã ngồi lại." : (t % 10 < 4 ? "Hít vào" : "Thở ra");
+    $("#left").textContent = done ? "" : `Còn ${60 - t} giây. Thấy khó chịu thì cứ thở bình thường.`;
+    if (done) clearInterval(timer); t++;
+  };
+  clearInterval(timer); quiet.showModal(); tick(); timer = setInterval(tick, 1000);
+});
+$("#quietClose").addEventListener("click", () => quiet.close());
+quiet.addEventListener("close", () => { clearInterval(timer); $("#quietArt").innerHTML = ""; toggleFireSound(true); });
+
+/* ───── Giỏ hàng ───── */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("lang-cart") || "{}") || {}; } catch (e) {}
+const parse = key => { const [id, size] = key.split("|"); return { p: PRODUCTS.find(x => x.id === id), size }; };
+for (const k in cart) { const { p, size } = parse(k); if (!p || p.soldOut || !SIZES[size] || !(cart[k] > 0)) delete cart[k]; }
+const subtotal = () => Object.entries(cart).reduce((t, [k, q]) => { const { p, size } = parse(k); return t + priceOf(p, size) * q; }, 0);
+const shipping = sub => SHOP.freeShipFrom != null && sub >= SHOP.freeShipFrom ? 0 : SHOP.shippingFee;
+const MAX = 99;
+
+function renderCart() {
+  try { localStorage.setItem("lang-cart", JSON.stringify(cart)); } catch (e) {}
+  const entries = Object.entries(cart), n = entries.reduce((t, [, q]) => t + q, 0), sub = subtotal(), ship = shipping(sub);
+  $("#count").textContent = n;
+  $("#bar").classList.toggle("show", n > 0);
+  $("#barBtn").textContent = `Xem giỏ hàng (${n}), ${money(sub)}`;
+  $("#orderForm").hidden = !n;
+  $("#items").innerHTML = !n ? `<p>Giỏ đang trống. Hãy chọn một mùi hương bạn thích.</p><button class="btn" type="button" data-shop>Xem mùi hương</button>` :
+    entries.map(([k, q]) => { const { p, size } = parse(k); return `<div class="item">
+      <div><h3>${esc(p.name)}</h3><span class="muted">${esc(SIZES[size].label)}</span></div>
+      <div class="sum">${money(priceOf(p, size) * q)}</div>
+      <div class="qty"><button type="button" data-cart="${k}" data-d="-1" aria-label="Bớt một ${esc(p.name)}">−</button><output>${q}</output><button type="button" data-cart="${k}" data-d="1" aria-label="Thêm một ${esc(p.name)}">+</button></div>
+      <button class="link" type="button" data-cart="${k}" data-d="0">Bỏ khỏi giỏ</button></div>`; }).join("") +
+    `<div class="total"><span>${ship == null ? "Tạm tính" : "Tổng cộng"}</span><span>${money(sub + (ship || 0))}</span></div>
+     <p class="muted">${ship == null ? "Chưa gồm phí giao hàng, shop báo khi xác nhận đơn." : ship ? "Đã gồm phí giao hàng " + money(ship) + "." : "Miễn phí giao hàng."}</p>`;
+}
+function add(key, q) {
+  cart[key] = Math.min(MAX, (cart[key] || 0) + q);
+  renderCart();
+  const { p, size } = parse(key);
+  toast(`Đã thêm ${q} ${p.name} ${SIZES[size].short} vào giỏ`);
+}
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  ($("#cart").open ? $("#cart") : document.body).appendChild(t);
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 2600);
+}
+const dlg = $("#cart");
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, a"); if (!t) return;
+  if (t.dataset.step) { const i = t.parentElement.querySelector("input"); i.value = Math.min(MAX, Math.max(1, (parseInt(i.value) || 1) + +t.dataset.step)); }
+  if (t.dataset.add) add(t.dataset.add, 1);
+  if (t.hasAttribute("data-open-cart")) { $("#done").hidden = true; $("#cartBody").hidden = false; renderCart(); dlg.showModal(); dlg.scrollTop = 0; }
+  if (t.dataset.cart) {
+    const k = t.dataset.cart, d = +t.dataset.d;
+    if (!d) delete cart[k]; else { cart[k] = Math.min(MAX, cart[k] + d); if (cart[k] < 1) delete cart[k]; }
+    renderCart();
+    ($(`[data-cart="${k}"][data-d="${d}"]`) || $("#closeCart")).focus();
+  }
+  if (t.hasAttribute("data-shop")) { dlg.close(); $("#mui-huong").scrollIntoView({ behavior: "smooth" }); }
+  if (t.dataset.soon) { e.preventDefault(); toast(`Lặng đang cập nhật trang ${t.dataset.soon}`); }
+});
+$("#closeCart").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+$("#scents").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, size = f.querySelector("input[type=radio]:checked").value;
+  const q = Math.min(MAX, Math.max(1, parseInt(f.elements.qty.value) || 1));
+  add(f.dataset.id + "|" + size, q); f.elements.qty.value = 1;
+});
+
+/* ───── Đặt hàng ───── */
+$("#fPay").innerHTML = SHOP.payments.map(x => `<option>${esc(x)}</option>`).join("");
+$("#orderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, v = n => f.elements[n].value.trim(), err = $("#formError");
+  const fail = (msg, el) => { err.textContent = msg; err.hidden = false; f.elements[el].focus(); };
+  err.hidden = true;
+  if (v("website")) return;
+  if (!Object.keys(cart).length) return;
+  if (v("name").length < 2) return fail("Vui lòng nhập họ và tên.", "name");
+  if (!/^(0|\+?84)\d{9}$/.test(v("phone").replace(/[\s.\-()]/g, ""))) return fail("Số điện thoại chưa đúng. Ví dụ: 0912 345 678.", "phone");
+  if (v("address").length < 8) return fail("Vui lòng ghi địa chỉ đầy đủ gồm số nhà, đường, phường/xã, tỉnh/thành.", "address");
+  if (!f.elements.agree.checked) return fail("Vui lòng đánh dấu đồng ý để Lặng liên hệ giao hàng.", "agree");
+
+  const d = new Date(), pad = n => String(n).padStart(2, "0");
+  const code = `LANG-${pad(d.getDate())}${pad(d.getMonth() + 1)}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  const items = Object.entries(cart).map(([k, q]) => { const { p, size } = parse(k); return `${q} x ${p.name} ${SIZES[size].short} = ${money(priceOf(p, size) * q)}`; });
+  const sub = subtotal(), ship = shipping(sub);
+  const order = { code, name: v("name"), phone: v("phone"), address: v("address"), payment: v("payment"), note: v("note"),
+    items: items.join("; "), total: sub + (ship || 0), shipping: ship == null ? "chưa tính" : ship };
+  const text = [`ĐƠN HÀNG LẶNG ${code}`, ...items,
+    ship == null ? `Tạm tính: ${money(sub)} (chưa gồm phí giao hàng)` : `Tổng cộng: ${money(order.total)}`,
+    `Người nhận: ${order.name}`, `Điện thoại: ${order.phone}`, `Địa chỉ: ${order.address}`,
+    `Thanh toán: ${order.payment}`, order.note ? `Ghi chú: ${order.note}` : ""].filter(Boolean).join("\n");
+
+  const btn = $("#submitBtn");
+  if (SHOP.orderEndpoint) {
+    btn.disabled = true; btn.textContent = "Đang gửi đơn";
+    try {
+      const res = await fetch(SHOP.orderEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) });
+      const out = await res.json();
+      if (!res.ok || !out.ok) throw new Error();
+      cart = {}; renderCart(); f.reset();
+      showDone(`<h3>Lặng đã nhận đơn ${code}</h3><p>Cảm ơn bạn. Shop sẽ liên hệ để xác nhận đơn và phí giao hàng.</p>`);
+    } catch (x) { manual(text, "Chưa gửi được đơn do lỗi kết nối."); }
+    btn.disabled = false; btn.textContent = "Đặt hàng";
+  } else manual(text, "Đơn của bạn chưa được gửi đi.");
+});
+function showDone(html) { $("#cartBody").hidden = true; const d = $("#done"); d.innerHTML = html; d.hidden = false; dlg.scrollTop = 0; }
+function manual(text, why) {
+  showDone(`<h3>${why}</h3><p>Hãy sao chép nội dung dưới đây và gửi cho Lặng qua Zalo hoặc tin nhắn trang mạng xã hội.</p>
+    <textarea class="copybox" id="copybox" readonly aria-label="Nội dung đơn hàng"></textarea>
+    <div class="buy-row"><button class="btn solid" type="button" id="copyBtn">Sao chép đơn</button>
+    ${SHOP.zalo ? `<a class="btn" href="${esc(SHOP.zalo)}" target="_blank" rel="noopener">Mở Zalo</a>` : ""}</div>
+    ${SHOP.phone ? `<p>Điện thoại của shop: ${esc(SHOP.phone)}</p>` : ""}
+    <button class="link" type="button" id="backBtn">Quay lại giỏ hàng</button>`);
+  $("#copybox").value = text;
+  $("#copyBtn").onclick = () => {
+    const fallback = () => { $("#copybox").select(); toast("Đã bôi đen đơn, hãy bấm sao chép"); };
+    navigator.clipboard ? navigator.clipboard.writeText(text).then(() => toast("Đã sao chép đơn"), fallback) : fallback();
+  };
+  $("#backBtn").onclick = () => { $("#done").hidden = true; $("#cartBody").hidden = false; };
+}
+
+/* ───── Mã lô, máy tính giờ đốt, hỏi đáp, liên hệ ───── */
+function lookup() {
+  const code = $("#batchInput").value.toUpperCase().replace(/BATCH|[^A-Z0-9]/g, ""), b = BATCHES[code];
+  $("#batchResult").innerHTML = b ? `<dl><div><dt>Mã lô</dt><dd>#${esc(code)}</dd></div>${Object.entries(b).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`
+    : `<p style="margin-top:16px">Không tìm thấy mã này. Hãy kiểm tra lại mã trên sản phẩm (dạng CD00016) hoặc nhắn cho Lặng.</p>`;
+}
+$("#batchForm").addEventListener("submit", e => { e.preventDefault(); lookup(); });
+$("#calcSize").innerHTML = Object.entries(SIZES).map(([k, s]) => `<option value="${k}">${esc(s.label)}</option>`).join("");
+function calc() {
+  const s = SIZES[$("#calcSize").value], h = +$("#calcHours").value;
+  $("#calcH").textContent = h;
+  const a = Math.floor(s.burn[0] / h), b = Math.floor(s.burn[1] / h);
+  $("#calcOut").textContent = `Khoảng ${a === b ? a : a + " đến " + b} buổi tối.`;
+}
+$("#calcSize").addEventListener("change", calc); $("#calcHours").addEventListener("input", calc);
+$("#faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+const out = (href, label) => `<li><a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a></li>`;
+$("#social").innerHTML = SHOP.social.map(s => s.url ? out(s.url, s.name) : `<li><a href="#ket-noi" data-soon="${esc(s.name)}">${esc(s.name)}</a></li>`).join("");
+$("#contact").innerHTML = [
+  SHOP.phone && `<li>Điện thoại: ${esc(SHOP.phone)}</li>`,
+  SHOP.zalo && out(SHOP.zalo, "Nhắn Zalo"),
+  SHOP.email && `<li>${esc(SHOP.email)}</li>`,
+  SHOP.address && `<li>${esc(SHOP.address)}</li>`
+].filter(Boolean).join("");
+
+/* ───── Menu điện thoại ───── */
+const nav = $("#nav"), menuBtn = $("#menuBtn");
+const setMenu = open => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); };
+menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click", () => setMenu(false));
+addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+renderCart(); lookup(); calc(); drawScroll();
+document.fonts && document.fonts.ready.then(queue);
+</script>
+</body>
+</html>
