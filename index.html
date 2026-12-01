@@ -9,40 +9,18 @@
   <!-- Favicon chữ l có đốm lửa -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151b'/%3E%3Ctext x='46%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e9e1d1' font-family='Georgia,serif' font-size='38' font-weight='400'%3El%3C/text%3E%3Ccircle cx='42' cy='46' r='3.2' fill='%23eaa75c'/%3E%3C/svg%3E">
 
-  <!-- Open Graph khi gửi link qua Zalo / Messenger / IG -->
-  <meta property="og:title" content="lặng — nến thơm thủ công">
+  <!-- Open Graph khi gửi link qua Messenger / Zalo / IG -->
+  <meta property="og:title" content="lặng — Thơm dịu để nhớ, Lặng yên để thương">
   <meta property="og:description" content="Thắp một ngọn, ở lại với mình một lúc. Sáp thực vật 100%, đổ tay tại Hà Nội.">
   <meta property="og:image" content="anh/rose-oud-175.jpg">
 
-  <!-- Bộ font hỗ trợ dấu tiếng Việt chuẩn xác, nét rõ và có gu -->
+  <!-- Bộ font chuẩn tiếng Việt: Lora (tiêu đề mềm mại, chuẩn dấu) + Be Vietnam Pro (nội dung rõ nét) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
-
-<!--
-╔══════════════════════════════════════════════════════════════╗
-║  LẶNG — HƯỚNG DẪN CHỈNH SỬA & THÊM ẢNH THẬT                  ║
-║  Bấm Ctrl+F và tìm dấu ✏️ để nhảy nhanh tới chỗ cần sửa      ║
-╠══════════════════════════════════════════════════════════════╣
-║  1. CÁCH THÊM ẢNH THẬT CHO TỪNG MÙI:                         ║
-║     - Tạo thư mục tên là "anh" nằm cạnh file index.html      ║
-║     - Bỏ ảnh chụp vào đó (tỉ lệ dọc 4:5, dưới 500KB).        ║
-║     - Đặt tên file khớp với mục `photos` trong [SỬA-3]:      ║
-║       + lon : ảnh hũ 175g (vd: "anh/rose-oud-175.jpg")       ║
-║       + nho : ảnh hũ 100g (vd: "anh/rose-oud-100.jpg")       ║
-║       + burn: ảnh đang đốt / chi tiết tem (tuỳ chọn)         ║
-║                                                              ║
-║  2. CÁC MỤC CẤU HÌNH Ở CUỐI FILE (<script>):                 ║
-║     [SỬA-1] SHOP     : SĐT, Zalo, IG, link Google Sheet      ║
-║     [SỬA-2] SIZES    : Dung tích, giờ đốt, giá chung         ║
-║     [SỬA-3] PRODUCTS : 4 mùi hương & đường dẫn ảnh           ║
-║     [SỬA-4] BATCHES  : Mã lô sản xuất (CD00016)              ║
-║     [SỬA-5] FAQ      : Câu hỏi thường gặp                    ║
-╚══════════════════════════════════════════════════════════════╝
--->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 
 <style>
-/* ✏️ [SỬA-0] BẢNG MÀU & FONT CHỮ */
+/* ✏️ [SỬA-0] BẢNG MÀU & THANG FONT ĐA THIẾT BỊ */
 :root{
   color-scheme:dark;
   --bg:#121318;          /* Đêm chàm sâu */
@@ -54,10 +32,10 @@
   --ink:#26221e;
   --line:rgba(235,227,211,.15);
   --light:#c98a45;       /* Ánh sáng đổi theo từng mùi */
-  --serif:"Cormorant Garamond",Georgia,serif;
+  --serif:"Lora",Georgia,serif;
   --sans:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
-  --gl:max(24px,env(safe-area-inset-left,0px));
-  --gr:max(24px,env(safe-area-inset-right,0px));
+  --gl:max(20px,env(safe-area-inset-left,0px));
+  --gr:max(20px,env(safe-area-inset-right,0px));
   --ease:cubic-bezier(0.22,1,0.36,1);
 }
 
@@ -66,12 +44,13 @@ html{
   scroll-behavior:smooth;
   overscroll-behavior-y:none;
   scroll-padding-top:env(safe-area-inset-top,0px);
+  -webkit-text-size-adjust:100%;
 }
 body{
   margin:0;
   background:var(--bg);
   color:var(--ivory);
-  font:300 15.5px/1.85 var(--sans);
+  font:300 clamp(14.5px,1.1vw,15.5px)/1.82 var(--sans);
   -webkit-font-smoothing:antialiased;
   overscroll-behavior-y:none;
   overflow-x:clip;
@@ -79,50 +58,49 @@ body{
 }
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
 
-/* Nhiễu hạt giấy mịn & Quầng sáng ấm theo con trỏ */
 .grain{
-  position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.026;
+  position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.025;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .cursor-aura{
-  position:fixed;width:480px;height:480px;border-radius:50%;
+  position:fixed;width:460px;height:460px;border-radius:50%;
   background:radial-gradient(circle,color-mix(in srgb,var(--light) 14%,transparent) 0%,transparent 70%);
   pointer-events:none;transform:translate(-50%,-50%);z-index:1;
   transition:background .9s ease;
 }
 @media (pointer:coarse){.cursor-aura{display:none}}
 
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.18;margin:0;text-wrap:balance}
-h2{font-size:clamp(2.3rem,5vw,4rem)}
-h3{font-size:1.5rem;font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.85rem,4.2vw,3.3rem)}
+h3{font-size:clamp(1.25rem,2vw,1.45rem);font-weight:400}
 p{margin:0 0 1.1em;max-width:60ch}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:1px solid var(--ember);outline-offset:4px}
 
-.wrap{max-width:calc(1200px + var(--gl) + var(--gr));margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
-[id]{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
-.block{padding-block:clamp(96px,14vw,185px)}
-.muted{color:var(--mist);font-size:.88rem}
+.wrap{max-width:calc(1180px + var(--gl) + var(--gr));margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+[id]{scroll-margin-top:calc(74px + env(safe-area-inset-top,0px))}
+.block{padding-block:clamp(76px,12vw,165px)}
+.muted{color:var(--mist);font-size:clamp(.82rem,1vw,.88rem)}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
-  min-height:52px;padding:10px 34px;border:1px solid currentColor;border-radius:99px;
-  background:transparent;text-decoration:none;letter-spacing:.03em;font-size:.88rem;
+  min-height:50px;padding:10px 30px;border:1px solid currentColor;border-radius:99px;
+  background:transparent;text-decoration:none;letter-spacing:.03em;font-size:.86rem;
   transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease),transform .35s var(--ease);
 }
 .btn:hover{border-color:var(--ember);color:var(--ember);transform:translateY(-1px)}
 .btn.solid{background:var(--ivory);border-color:var(--ivory);color:var(--bg);font-weight:400}
 .btn.solid:hover{background:var(--ember);border-color:var(--ember);color:var(--bg)}
 .btn:disabled{opacity:.4;cursor:default;transform:none}
-.link{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;font-size:.86rem}
+.link{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;font-size:.85rem}
 
 /* Chữ "lặng": dấu nặng là đốm lửa */
-.mark{display:inline-block;white-space:nowrap;font-family:var(--serif);font-weight:400;letter-spacing:.04em;line-height:1}
+.mark{display:inline-block;white-space:nowrap;font-family:var(--serif);font-weight:400;letter-spacing:.03em;line-height:1}
 .mark i{font-style:normal}
 .mark i::after{
-  content:"";display:inline-block;vertical-align:-.17em;margin-left:-.33em;margin-right:.24em;
+  content:"";display:inline-block;vertical-align:-.17em;margin-left:-.35em;margin-right:.26em;
   width:.09em;height:.09em;border-radius:50%;background:var(--ember);
   box-shadow:0 0 .12em var(--ember),0 0 .45em rgba(234,167,92,.75);
   animation:breathe 5s ease-in-out infinite;
@@ -139,32 +117,32 @@ button{cursor:pointer}
   71%{transform:scale(.99,1.025) skewX(-1deg)}
 }
 
-/* ───── Màn mở đầu (Cuộn để quẹt diêm châm nến) ───── */
-.intro{position:relative;height:260vh}
+/* ───── Màn mở đầu ───── */
+.intro{position:relative;height:250vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.stage svg{position:absolute;left:50%;bottom:6svh;transform:translateX(-50%);height:min(68svh,112vw);aspect-ratio:600/640;overflow:visible}
+.stage svg{position:absolute;left:50%;bottom:6svh;transform:translateX(-50%);height:min(66svh,108vw);aspect-ratio:600/640;overflow:visible}
 .caption{position:absolute;left:0;right:0;top:calc(9svh + env(safe-area-inset-top,0px));text-align:center;pointer-events:none}
-.caption>*{position:absolute;left:24px;right:24px;margin:0 auto;opacity:0}
+.caption>*{position:absolute;left:20px;right:20px;margin:0 auto;opacity:0}
 .caption>:first-child{opacity:1}
-.caption .mark{font-size:clamp(4.8rem,13vw,8.8rem)}
-.caption div p{margin:30px auto 0;color:var(--mist);letter-spacing:.12em;font-size:.84rem}
-.line{font:italic 400 clamp(1.85rem,4.2vw,3.1rem)/1.35 var(--serif)}
-.hint{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mist);font-size:.78rem;letter-spacing:.1em;pointer-events:none}
+.caption .mark{font-size:clamp(3.8rem,11vw,7.4rem)}
+.caption div p{margin:24px auto 0;color:var(--mist);letter-spacing:.12em;font-size:clamp(.76rem,1vw,.84rem)}
+.line{font:italic 400 clamp(1.5rem,3.6vw,2.6rem)/1.4 var(--serif)}
+.hint{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mist);font-size:.76rem;letter-spacing:.1em;pointer-events:none}
 .skip{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));background:none;border:0;padding:10px;color:var(--mist);font-size:.78rem;letter-spacing:.08em;z-index:2}
 .skip:hover{color:var(--ivory)}
 
-/* ───── Thanh điều hướng & Sợi chỉ tiến độ ───── */
+/* ───── Thanh điều hướng ───── */
 .top{
   position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:55;
-  background:rgba(18,19,24,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(18,19,24,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
   opacity:0;visibility:hidden;transition:opacity .55s var(--ease),visibility .55s;
 }
 .top.show{opacity:1;visibility:visible}
-.top .wrap{display:flex;align-items:center;gap:32px;height:70px}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .wick-progress{position:absolute;left:0;bottom:-1px;height:1.5px;width:0%;background:var(--ember)}
-.logo{text-decoration:none;margin-right:auto;font-size:2rem;padding-bottom:6px}
-.nav{display:flex;gap:30px;font-size:.84rem;letter-spacing:.02em}
+.logo{text-decoration:none;margin-right:auto;font-size:1.85rem;padding-bottom:5px}
+.nav{display:flex;gap:28px;font-size:.84rem;letter-spacing:.02em}
 .nav a{text-decoration:none;color:var(--mist);padding-block:8px;transition:color .3s}
 .nav a:hover{color:var(--ivory)}
 .cart-btn,.menu-btn{background:none;border:0;padding:10px 0;min-height:44px;font-size:.84rem;white-space:nowrap}
@@ -172,49 +150,42 @@ button{cursor:pointer}
 .menu-btn{display:none}
 @media (max-width:900px){
   .menu-btn{display:block}
-  .top .wrap{gap:20px}
-  .nav{display:none;position:absolute;left:0;right:0;top:70px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--gr) 24px var(--gl)}
+  .top .wrap{gap:18px;height:62px}
+  .logo{font-size:1.65rem}
+  .nav{display:none;position:absolute;left:0;right:0;top:62px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--gr) 22px var(--gl)}
   .nav.open{display:flex}
-  .nav a{padding-block:13px;font-size:.96rem}
+  .nav a{padding-block:12px;font-size:.95rem}
 }
 
-/* ───── Danh sách mùi hương nối tiếp (Kéo xuống xem từng mùi) ───── */
+/* ───── Danh sách mùi hương nối tiếp ───── */
 .collection{
-  position:relative;padding-block:clamp(96px,11vw,150px) 80px;
+  position:relative;padding-block:clamp(76px,10vw,140px) 72px;
   background:radial-gradient(65% 45% at 30% 35%,color-mix(in srgb,var(--light) 20%,transparent),transparent 78%);
   transition:background 1s var(--ease);
 }
-.intro-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.intro-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;padding-bottom:44px;border-bottom:1px solid var(--line)}
 .intro-text p{justify-self:end;color:var(--mist);max-width:42ch;margin:0}
 
-.scents-flow{
-  display:flex;
-  flex-direction:column;
-}
+.scents-flow{display:flex;flex-direction:column}
 
 .panel{
-  display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);
-  gap:clamp(32px,7vw,105px);
-  padding-block:clamp(64px,9vw,120px);
+  display:grid;grid-template-columns:minmax(0,10.5fr) minmax(0,10.5fr);
+  gap:clamp(28px,6.5vw,96px);
+  padding-block:clamp(54px,8vw,110px);
   border-bottom:1px solid var(--line);
   align-items:start;
   position:relative;
 }
-.panel:last-child{
-  border-bottom:none;
-  padding-bottom:24px;
-}
-
-/* Ánh sáng riêng hắt nhẹ sau khung ảnh từng mùi */
+.panel:last-child{border-bottom:none;padding-bottom:20px}
 .panel::before{
-  content:"";position:absolute;left:10%;top:18%;width:38%;height:60%;
+  content:"";position:absolute;left:8%;top:18%;width:38%;height:60%;
   background:radial-gradient(circle,color-mix(in srgb,var(--item-light) 22%,transparent),transparent 70%);
   pointer-events:none;z-index:0;filter:blur(24px);
 }
 
-.visual{position:sticky;top:96px;z-index:1}
+.visual{position:sticky;top:92px;z-index:1}
 .frame{
-  position:relative;aspect-ratio:4/5;max-height:calc(100svh - 150px);width:100%;margin-inline:auto;
+  position:relative;aspect-ratio:4/5;max-height:calc(100svh - 145px);width:100%;margin-inline:auto;
   border-radius:999px 999px 10px 10px;overflow:hidden;
   background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--item-light) 15%,var(--bg-2)),var(--bg));
   border:1px solid var(--line);
@@ -228,130 +199,123 @@ button{cursor:pointer}
 .frame:hover img{transform:scale(1.03)}
 @keyframes photoFade{from{opacity:.25;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
 
-/* Ánh sáng ấm hắt nhẹ lên ảnh thật theo đúng màu của mùi */
 .frame::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 50% 85%,color-mix(in srgb,var(--item-light) 24%,transparent),transparent 65%);
-  mix-blend-mode:screen;opacity:.5;
+  background:radial-gradient(circle at 50% 85%,color-mix(in srgb,var(--item-light) 22%,transparent),transparent 65%);
+  mix-blend-mode:screen;opacity:.48;
 }
 
-/* Nút chuyển góc ảnh (Hũ 175g / Hũ 100g / Khi thắp) */
-.gallery-dots{
-  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px;
-}
+.gallery-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
 .gallery-dots button{
   background:transparent;border:1px solid var(--line);border-radius:99px;
-  padding:6px 15px;font-size:.76rem;color:var(--mist);letter-spacing:.03em;
+  padding:5px 14px;font-size:.75rem;color:var(--mist);letter-spacing:.03em;
   transition:all .3s ease;
 }
 .gallery-dots button.active,
 .gallery-dots button:hover{
   border-color:var(--ember);color:var(--ivory);background:rgba(234,167,92,.1);
 }
-.photo-hint{
-  text-align:center;font-size:.75rem;color:var(--mist);margin-top:8px;opacity:.75;
-}
 
 .panel-info{position:relative;z-index:1}
-.scent-index{display:block;font-size:.78rem;letter-spacing:.16em;color:var(--mist);margin-bottom:6px;text-transform:uppercase}
-.moment{font:italic 400 1.3rem/1.45 var(--serif);color:var(--ember);margin-bottom:10px}
-.panel h3.name{font-size:clamp(3rem,5.8vw,5.1rem);font-weight:400;line-height:1.08}
-.family{color:var(--mist);font-size:.84rem;letter-spacing:.05em;margin:8px 0 26px}
-.badge{color:var(--ember);margin-left:14px;font-weight:400}
-.story-line{font:400 clamp(1.22rem,1.8vw,1.46rem)/1.72 var(--serif);max-width:42ch}
+.scent-index{display:block;font-size:.74rem;letter-spacing:.15em;color:var(--mist);margin-bottom:6px;text-transform:uppercase}
+.moment{font:italic 400 clamp(1.08rem,1.5vw,1.25rem)/1.45 var(--serif);color:var(--ember);margin-bottom:8px}
+.panel h3.name{font-size:clamp(2.2rem,4.6vw,3.9rem);font-weight:400;line-height:1.12}
+.family{color:var(--mist);font-size:.82rem;letter-spacing:.05em;margin:8px 0 22px}
+.badge{color:var(--ember);margin-left:12px;font-weight:400}
+.story-line{font:400 clamp(1.06rem,1.5vw,1.26rem)/1.72 var(--serif);max-width:44ch}
 
-.notes{list-style:none;margin:36px 0 0;padding:0;position:relative}
+.notes{list-style:none;margin:32px 0 0;padding:0;position:relative}
 .notes::before{content:"";position:absolute;left:4px;top:14px;bottom:40px;width:1px;background:linear-gradient(var(--item-light),transparent)}
-.notes li{position:relative;padding:0 0 20px 34px}
+.notes li{position:relative;padding:0 0 18px 32px}
 .notes li::before{content:"";position:absolute;left:0;top:10px;width:9px;height:9px;border-radius:50%;border:1px solid var(--item-light);background:var(--bg)}
 .notes li:nth-child(2)::before{background:color-mix(in srgb,var(--item-light) 50%,var(--bg))}
 .notes li:nth-child(3)::before{background:var(--item-light)}
-.notes b{display:block;font:italic 500 1.15rem/1.55 var(--serif)}
-.notes span{color:var(--mist);font-size:.92rem}
+.notes b{display:block;font:italic 500 1.05rem/1.5 var(--serif)}
+.notes span{color:var(--mist);font-size:.88rem}
 
-.facts{display:flex;flex-wrap:wrap;gap:12px 48px;border-block:1px solid var(--line);padding-block:18px;margin:14px 0 30px}
-.facts dt{font-size:.78rem;color:var(--mist)}
-.facts dd{margin:0;display:flex;align-items:center;gap:12px}
-.meter{display:inline-flex;gap:6px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;border-block:1px solid var(--line);padding-block:16px;margin:14px 0 26px}
+.facts dt{font-size:.76rem;color:var(--mist)}
+.facts dd{margin:0;display:flex;align-items:center;gap:10px;font-size:.9rem}
+.meter{display:inline-flex;gap:5px}
 .meter i{width:5px;height:5px;border-radius:50%;background:var(--line)}
 .meter i.on{background:var(--ember)}
 
-.sizes{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0;margin:0 0 20px}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0 0 18px}
 .sizes label{position:relative;display:flex}
 .sizes input{position:absolute;opacity:0;pointer-events:none}
-.sizes span{flex:1;border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:border-color .4s,background .4s}
-.sizes b{display:block;font:500 1.7rem/1.3 var(--serif)}
-.sizes small{display:block;color:var(--mist);font-size:.78rem;line-height:1.7}
+.sizes span{flex:1;border:1px solid var(--line);border-radius:14px;padding:15px 16px;cursor:pointer;transition:border-color .4s,background .4s}
+.sizes b{display:block;font:500 clamp(1.35rem,2vw,1.6rem)/1.3 var(--serif)}
+.sizes small{display:block;color:var(--mist);font-size:.76rem;line-height:1.65}
 .sizes input:checked+span{border-color:var(--ember);background:rgba(234,167,92,.09)}
 .sizes input:focus-visible+span{outline:1px solid var(--ember);outline-offset:4px}
 
 .buy-row{display:flex;flex-wrap:wrap;gap:12px}
-.buy-row .btn{flex:1 1 200px}
+.buy-row .btn{flex:1 1 190px}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px}
-.qty button{background:none;border:0;width:48px;height:50px;font-size:1.2rem;border-radius:50%}
-.qty input,.qty output{width:34px;text-align:center;background:none;border:0;padding:0;font-variant-numeric:tabular-nums}
-.pack{margin-top:20px;color:var(--mist);font-size:.84rem}
+.qty button{background:none;border:0;width:46px;height:48px;font-size:1.15rem;border-radius:50%}
+.qty input,.qty output{width:32px;text-align:center;background:none;border:0;padding:0;font-variant-numeric:tabular-nums}
+.pack{margin-top:18px;color:var(--mist);font-size:.82rem}
 
 @media (max-width:860px){
-  .intro-text{grid-template-columns:1fr;padding-bottom:32px}.intro-text p{justify-self:start}
-  .panel{grid-template-columns:minmax(0,1fr);padding-block:48px;gap:28px}
+  .intro-text{grid-template-columns:1fr;padding-bottom:28px;gap:14px}.intro-text p{justify-self:start}
+  .panel{grid-template-columns:minmax(0,1fr);padding-block:44px;gap:26px}
   .panel::before{width:80%;height:35%;top:10%}
   .visual{position:static}
-  .frame{aspect-ratio:4/5;max-width:420px;max-height:none}
+  .frame{aspect-ratio:4/5;max-width:390px;max-height:none}
 }
 @media (max-width:400px){.sizes{grid-template-columns:1fr}}
 
 /* Bảng giá nhanh */
-.prices{margin-top:clamp(64px,8vw,110px);padding-top:48px;border-top:1px solid var(--line)}
-.table-wrap{overflow-x:auto;margin-top:26px}
-table{width:100%;border-collapse:collapse;min-width:300px;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:18px 6px;border-bottom:1px solid var(--line);font-weight:300}
+.prices{margin-top:clamp(56px,7vw,96px);padding-top:44px;border-top:1px solid var(--line)}
+.table-wrap{overflow-x:auto;margin-top:22px}
+table{width:100%;border-collapse:collapse;min-width:290px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:16px 6px;border-bottom:1px solid var(--line);font-weight:300}
 th:first-child{text-align:left}
-thead th{font-size:.78rem;color:var(--mist)}
-tbody th{font:italic 400 1.4rem/1.35 var(--serif)}
-td button{background:none;border:0;padding:10px 0;white-space:nowrap}
-td button b{font-weight:400;color:var(--ember);margin-left:8px;font-size:1.15rem}
+thead th{font-size:.76rem;color:var(--mist)}
+tbody th{font:italic 400 clamp(1.15rem,2vw,1.35rem)/1.35 var(--serif)}
+td button{background:none;border:0;padding:8px 0;white-space:nowrap;font-size:.92rem}
+td button b{font-weight:400;color:var(--ember);margin-left:6px;font-size:1.1rem}
 td button:hover{color:var(--ember)}
 
-/* ───── Câu chuyện: chữ sáng dần theo nhịp cuộn ───── */
+/* ───── Câu chuyện ───── */
 .story{border-top:1px solid var(--line)}
-.story h2{font-size:1.5rem;font-style:italic;color:var(--ember);margin-bottom:38px}
-.lit{font:400 clamp(1.85rem,4.2vw,3.4rem)/1.55 var(--serif);max-width:23em;margin:0}
+.story h2{font-size:clamp(1.3rem,2vw,1.5rem);font-style:italic;color:var(--ember);margin-bottom:32px}
+.lit{font:400 clamp(1.45rem,3.4vw,2.75rem)/1.6 var(--serif);max-width:25em;margin:0}
 .lit span{opacity:.22;transition:opacity .5s}
 .lit span.on{opacity:1}
-.aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:64px;color:var(--mist)}
+.aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:54px;color:var(--mist)}
 .aside p{margin:0}
-.steps{list-style:none;margin:clamp(80px,10vw,130px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
-.steps li{counter-increment:s;border-top:1px solid var(--line);padding:32px 28px 0 0;position:relative}
+.steps{list-style:none;margin:clamp(64px,9vw,115px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding:28px 24px 0 0;position:relative}
 .steps li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--ember)}
 .steps h3::before{content:counter(s) ". ";color:var(--mist)}
-.steps p{font-size:.88rem;color:var(--mist);margin-top:10px}
+.steps p{font-size:.86rem;color:var(--mist);margin-top:8px}
 @media (max-width:800px){
-  .aside{grid-template-columns:1fr}
+  .aside{grid-template-columns:1fr;gap:16px}
   .steps{grid-template-columns:1fr}
-  .steps li{border-top:0;border-left:1px solid var(--line);padding:0 0 32px 28px}
-  .steps li::before{top:12px;left:-4px}
+  .steps li{border-top:0;border-left:1px solid var(--line);padding:0 0 28px 24px}
+  .steps li::before{top:10px;left:-4px}
 }
 
 /* ───── Nguyên liệu & Thẻ tra cứu mã lô ───── */
 .trust{background:var(--bg-2)}
-.pledge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px);margin:64px 0 0;padding:0;list-style:none}
-.pledge li{border-top:1px solid var(--line);padding-block:32px}
-.pledge b{display:block;font:400 clamp(2.5rem,5vw,3.9rem)/1.2 var(--serif);margin-bottom:6px}
-.pledge h3{font-size:1.25rem}
+.pledge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,6vw,90px);margin:54px 0 0;padding:0;list-style:none}
+.pledge li{border-top:1px solid var(--line);padding-block:28px}
+.pledge b{display:block;font:400 clamp(2.1rem,4.5vw,3.4rem)/1.2 var(--serif);margin-bottom:6px}
+.pledge h3{font-size:1.18rem}
 .pledge p{color:var(--mist);margin:8px 0 0}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,110px);margin-top:64px;align-items:start}
-.duo dl{margin:18px 0 0}
-.duo dl div{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-block:13px;font-size:.89rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6.5vw,96px);margin-top:54px;align-items:start}
+.duo dl{margin:16px 0 0}
+.duo dl div{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-block:12px;font-size:.87rem}
 .duo dt{color:var(--mist)}
 .duo dd{margin:0;text-align:right}
 
-.batch{background:#b99a74;color:var(--ink);border-radius:8px;padding:44px clamp(22px,4vw,40px) 32px;position:relative}
-.batch::before{content:"";position:absolute;top:16px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg-2)}
+.batch{background:#b99a74;color:var(--ink);border-radius:8px;padding:40px clamp(20px,4vw,36px) 28px;position:relative}
+.batch::before{content:"";position:absolute;top:15px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg-2)}
 .batch dt,.batch .muted{color:var(--ink)}
 .batch dl div{border-color:rgba(39,35,31,.28)}
-.batch form{display:flex;gap:14px;flex-wrap:wrap}
-.batch input{flex:1 1 140px;min-width:0;min-height:50px;border:0;border-bottom:1px solid var(--ink);background:transparent;border-radius:0;font-size:16px;color:var(--ink)}
+.batch form{display:flex;gap:12px;flex-wrap:wrap}
+.batch input{flex:1 1 130px;min-width:0;min-height:48px;border:0;border-bottom:1px solid var(--ink);background:transparent;border-radius:0;font-size:16px;color:var(--ink)}
 .batch .btn:hover{color:var(--ink);border-color:var(--ink)}
 .batch .btn.solid{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
 @media (max-width:800px){.pledge,.duo{grid-template-columns:1fr}}
@@ -359,79 +323,79 @@ td button:hover{color:var(--ember)}
 /* ───── Tờ hướng dẫn bằng giấy sáng ───── */
 .leaflet{background:var(--paper);color:var(--ink);color-scheme:light}
 .leaflet .muted{color:#554e44}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,110px);margin-top:56px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6.5vw,96px);margin-top:48px;align-items:start}
 .cols>*{min-width:0}
-.leaflet h3{font-style:italic;margin-bottom:16px}
+.leaflet h3{font-style:italic;margin-bottom:14px}
 details{border-bottom:1px solid rgba(39,35,31,.22)}
 .cols details:first-of-type{border-top:1px solid rgba(39,35,31,.22)}
-summary{cursor:pointer;padding:20px 36px 20px 0;list-style:none;position:relative;font:500 1.2rem/1.45 var(--serif)}
+summary{cursor:pointer;padding:18px 34px 18px 0;list-style:none;position:relative;font:500 clamp(1.06rem,1.4vw,1.18rem)/1.45 var(--serif)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:300 1.4rem var(--sans)}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:300 1.35rem var(--sans)}
 details[open]>summary::after{content:"−"}
-details ul,details ol{padding-left:20px;margin:0 0 24px}
-details li{margin-bottom:10px}
-.urgent{margin-top:32px;background:var(--ink);color:var(--ivory);border-radius:14px;padding:28px}
-.urgent ul{padding-left:18px;margin:0}
-.urgent li{margin-bottom:10px}
+details ul,details ol{padding-left:20px;margin:0 0 22px;font-size:.92rem}
+details li{margin-bottom:9px}
+.urgent{margin-top:28px;background:var(--ink);color:var(--ivory);border-radius:14px;padding:24px}
+.urgent ul{padding-left:18px;margin:0;font-size:.9rem}
+.urgent li{margin-bottom:9px}
 .urgent b{color:var(--ember);font-weight:500}
 
-.calc{margin-top:72px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.calc{margin-top:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .calc h3,.calc output{grid-column:1/-1;margin:0}
-.calc label{display:grid;gap:6px}
-.calc select{min-height:50px;border:1px solid rgba(39,35,31,.3);border-radius:99px;background:var(--paper);padding:8px 18px;width:100%;font-size:16px}
-.calc input{accent-color:var(--ink);width:100%;min-height:50px}
-.calc output{font:italic 400 clamp(1.7rem,3vw,2.3rem)/1.4 var(--serif)}
+.calc label{display:grid;gap:6px;font-size:.9rem}
+.calc select{min-height:48px;border:1px solid rgba(39,35,31,.3);border-radius:99px;background:var(--paper);padding:8px 18px;width:100%;font-size:16px}
+.calc input{accent-color:var(--ink);width:100%;min-height:48px}
+.calc output{font:italic 400 clamp(1.5rem,2.8vw,2.1rem)/1.4 var(--serif)}
 @media (max-width:800px){.cols{grid-template-columns:1fr}}
 @media (max-width:560px){.calc{grid-template-columns:1fr}}
 
 /* ───── Phút lặng, hỏi đáp, chân trang ───── */
 .pause{text-align:center}
 .pause p{margin-inline:auto;color:var(--mist)}
-.pause .btn{margin-top:20px}
-.faq{max-width:800px;margin-inline:auto}
+.pause .btn{margin-top:18px}
+.faq{max-width:780px;margin-inline:auto}
 .faq details{border-color:var(--line)}
-.faq details p{color:var(--mist)}
-footer{border-top:1px solid var(--line);padding-block:96px calc(120px + env(safe-area-inset-bottom,0px))}
-.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px}
+.faq details p{color:var(--mist);font-size:.92rem}
+footer{border-top:1px solid var(--line);padding-block:80px calc(110px + env(safe-area-inset-bottom,0px))}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:38px}
 .foot>*{min-width:0;overflow-wrap:anywhere}
-.foot .mark{font-size:4.8rem;margin-bottom:34px}
-.foot ul{list-style:none;padding:0;margin:14px 0 0;color:var(--mist)}
+.foot .mark{font-size:clamp(3.4rem,6vw,4.6rem);margin-bottom:28px}
+.foot ul{list-style:none;padding:0;margin:12px 0 0;color:var(--mist);font-size:.9rem}
 .foot li a{display:inline-block;padding-block:6px;text-decoration:none}
 .foot li a:hover{color:var(--ember)}
-.foot p{color:var(--mist)}
-@media (max-width:720px){.foot{grid-template-columns:1fr}}
+.foot p{color:var(--mist);font-size:.9rem}
+@media (max-width:720px){.foot{grid-template-columns:1fr;gap:28px}}
 
 /* ───── Giỏ hàng & Hộp thoại Một phút lặng ───── */
 dialog{border:0;padding:0;background:var(--bg-2);color:var(--ivory)}
 dialog::backdrop{background:rgba(8,8,12,.75);backdrop-filter:blur(4px)}
-#cart{margin:0 0 0 auto;width:min(500px,100%);max-width:100%;height:100%;max-height:100%}
-.drawer{padding:calc(24px + env(safe-area-inset-top,0px)) var(--gr) calc(40px + env(safe-area-inset-bottom,0px)) var(--gl)}
+#cart{margin:0 0 0 auto;width:min(480px,100%);max-width:100%;height:100%;max-height:100%}
+.drawer{padding:calc(22px + env(safe-area-inset-top,0px)) var(--gr) calc(38px + env(safe-area-inset-bottom,0px)) var(--gl)}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding-block:20px;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding-block:18px;border-bottom:1px solid var(--line)}
 .item .sum{text-align:right;font-variant-numeric:tabular-nums}
 .item .qty{justify-self:start}
 .item .link{justify-self:end}
-.total{display:flex;justify-content:space-between;font:400 1.75rem var(--serif);margin-top:22px}
-.order{display:grid;gap:18px;margin-top:32px}
-.order label{display:grid;gap:6px;font-size:.86rem}
-.order input,.order textarea,.order select,.copybox{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:13px 14px;font-size:16px}
+.total{display:flex;justify-content:space-between;font:400 1.55rem var(--serif);margin-top:20px}
+.order{display:grid;gap:16px;margin-top:28px}
+.order label{display:grid;gap:6px;font-size:.85rem}
+.order input,.order textarea,.order select,.copybox{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px 14px;font-size:16px}
 .order .check{display:flex;gap:12px;align-items:flex-start}
-.order .check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--ember)}
+.order .check input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--ember)}
 .hp{position:absolute;left:-9999px}
-.error{color:#ff9f8f;margin:0}
-.copybox{min-height:220px;font-size:14px;margin-bottom:12px}
+.error{color:#ff9f8f;margin:0;font-size:.88rem}
+.copybox{min-height:200px;font-size:14px;margin-bottom:12px;line-height:1.6}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:rgba(18,19,24,.96);display:none}
 .bar .btn{width:100%}
 @media (max-width:720px){.bar.show{display:block}}
 
-.toast{position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--ivory);color:var(--bg);padding:12px 24px;border-radius:99px;width:max-content;max-width:calc(100% - 32px);text-align:center;font-size:.86rem}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--ivory);color:var(--bg);padding:11px 22px;border-radius:99px;width:max-content;max-width:calc(100% - 32px);text-align:center;font-size:.85rem}
 
 #quiet{width:100%;max-width:100%;height:100%;max-height:100%;background:#0c0d11;text-align:center}
 .quiet-in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px}
-.quiet-in svg{width:min(240px,60vw);height:auto;overflow:visible}
+.quiet-in svg{width:min(220px,56vw);height:auto;overflow:visible}
 .quiet-in .orb{transform-box:fill-box;transform-origin:center;animation:orb 10s ease-in-out infinite}
 @keyframes orb{0%,100%{transform:scale(.72);opacity:.55}40%{transform:scale(1.15);opacity:1}}
-.quiet-in .say{font:italic 400 2rem var(--serif);margin:0;min-height:1.6em}
+.quiet-in .say{font:italic 400 clamp(1.6rem,3.5vw,2rem) var(--serif);margin:0;min-height:1.6em}
 .quiet-actions{display:flex;gap:24px;align-items:center;margin-top:8px}
 
 @media (prefers-reduced-motion:reduce){
@@ -446,12 +410,12 @@ dialog::backdrop{background:rgba(8,8,12,.75);backdrop-filter:blur(4px)}
 <div class="grain"></div>
 <div class="cursor-aura" id="cursorAura"></div>
 
-<!-- ═════════ MÀN MỞ ĐẦU: bóng tối, que diêm, ánh lửa soi dần bức tranh ═════════ -->
+<!-- ═════════ MÀN MỞ ĐẦU ═════════ -->
 <div class="intro" id="intro">
   <div class="stage" id="stage">
     <svg id="art" viewBox="0 0 600 640" role="img" aria-label="Tranh vẽ tay hũ nến Lặng, sáng dần khi được thắp bằng que diêm"></svg>
     <div class="caption">
-      <div data-cap><span class="mark" role="img" aria-label="lặng">l<i>ă</i>ng</span><p>Nến thơm đổ tay tại Hà Nội</p></div>
+      <div data-cap><span class="mark" role="img" aria-label="lặng">l<i>ă</i>ng</span><p>Thơm dịu để nhớ, Lặng yên để thương</p></div>
       <p class="line" data-cap>Quẹt một que diêm.</p>
       <p class="line" data-cap>Chờ bấc bắt lửa.</p>
       <p class="line" data-cap>Rồi lặng.</p>
@@ -487,7 +451,6 @@ dialog::backdrop{background:rgba(8,8,12,.75);backdrop-filter:blur(4px)}
       <p>Sáp dừa và sáp đậu nành, bấc cotton nguyên mộc, đổ tay theo mẻ nhỏ. Cuộn xuống để khám phá từng mùi hương.</p>
     </div>
 
-    <!-- Danh sách cả 4 mùi hiển thị nối tiếp nhau -->
     <div class="scents-flow" id="scents"></div>
 
     <div class="prices" id="bang-gia">
@@ -625,9 +588,9 @@ dialog::backdrop{background:rgba(8,8,12,.75);backdrop-filter:blur(4px)}
   <button class="btn" type="button" id="quietBtn">Bắt đầu một phút lặng</button>
 </section>
 
-<section class="wrap" style="padding-bottom:140px">
+<section class="wrap" style="padding-bottom:120px">
   <div class="faq">
-    <h2 style="margin-bottom:32px">Câu hỏi thường gặp</h2>
+    <h2 style="margin-bottom:28px">Câu hỏi thường gặp</h2>
     <div id="faq"></div>
   </div>
 </section>
@@ -635,7 +598,7 @@ dialog::backdrop{background:rgba(8,8,12,.75);backdrop-filter:blur(4px)}
 
 <footer id="ket-noi">
   <div class="wrap foot">
-    <div><span class="mark" role="img" aria-label="lặng">l<i>ă</i>ng</span><p>Nến thơm thủ công, đổ tay tại Hà Nội.<br>Thắp một ngọn, ở lại với mình một lúc.</p></div>
+    <div><span class="mark" role="img" aria-label="lặng">l<i>ă</i>ng</span><p>Nến thơm thủ công, đổ tay tại Hà Nội.<br>Thơm dịu để nhớ, Lặng yên để thương.</p></div>
     <div><h3>Theo dõi</h3><ul id="social"></ul></div>
     <div><h3>Liên hệ</h3><ul id="contact"></ul><ul><li><a href="#intro">Xem lại màn thắp nến</a></li></ul></div>
   </div>
@@ -680,20 +643,17 @@ dialog::backdrop{background:rgba(8,8,12,.75);backdrop-filter:blur(4px)}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
-/* Chặn trình duyệt nhớ vị trí cuộn cũ khi reload trên mobile */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 /* ╔═══════════════════════════════════════════════════════╗
    ║  ✏️ [SỬA-1] THÔNG TIN CỬA HÀNG                         ║
    ╚═══════════════════════════════════════════════════════╝ */
 const SHOP = {
-  phone:   "",   // ví dụ "0912 345 678"
-
-  zalo:    "0338251604",   // ví dụ "https://zalo.me/0912345678"
-
-  email:   "contact.langsupport@gmail.com",   // ví dụ "xinchao@langscent.com"
-
-  address: "Đống Đa,Hà Nội",
+  phone:    "0338 251 604",
+  zalo:     "https://zalo.me/0338251604",
+  facebook: "https://www.facebook.com/profile.php?id=61596957200479",
+  email:    "contact.langsupport@gmail.com",
+  address:  "Đống Đa, Hà Nội",
 
   social: [
     { name: "Facebook",  url: "https://www.facebook.com/profile.php?id=61596957200479" },
@@ -702,12 +662,11 @@ const SHOP = {
     { name: "Shopee",    url: "" }
   ],
 
-  // Dán link Google Apps Script (https://script.google.com/macros/s/.../exec) vào đây để tự nhận đơn về Google Sheet
-  orderEndpoint: "",
+  orderEndpoint: "https://script.google.com/macros/s/AKfycbzk2BfBO0RKfyrfVRo8UplztKoHhheVfOZIrX_3kXQoBSX93UH6FuOgOqkGwi3fEgZ8Uw/exec",
 
   payments: ["Thanh toán khi nhận hàng (COD)", "Chuyển khoản sau khi shop xác nhận"],
-  shippingFee: null,   // ví dụ 30000. null = "shop báo khi xác nhận đơn"
-  freeShipFrom: null   // ví dụ 500000. null = không áp dụng
+  shippingFee: null,
+  freeShipFrom: null
 };
 
 /* ✏️ [SỬA-2] CỠ HŨ */
@@ -718,9 +677,6 @@ const SIZES = {
 
 /* ╔═══════════════════════════════════════════════════════╗
    ║  ✏️ [SỬA-3] DANH SÁCH 4 MÙI HƯƠNG & ĐƯỜNG DẪN ẢNH      ║
-   ║  - lon  : đường dẫn ảnh hũ 175g                       ║
-   ║  - nho  : đường dẫn ảnh hũ 100g                       ║
-   ║  - burn : đường dẫn ảnh chụp lúc đốt / chi tiết tem   ║
    ╚═══════════════════════════════════════════════════════╝ */
 const PRODUCTS = [
   {
@@ -811,7 +767,7 @@ const FAQ = [
   ["Nến có chứa paraffin không?", "Không. Sáp là 100% sáp thực vật, phối từ sáp dừa và sáp đậu nành, không sinh muội khói đen độc hại."],
   ["Phòng của tôi nên dùng mùi nào?", "Rose Oud và Warm Amber tỏa đậm vừa, hợp phòng 15 đến 25 m². Tea Forest và Bulgarian Rose dịu nhẹ, hợp phòng 12 đến 20 m²."],
   ["Mặt nến có vân trắng, có phải hàng lỗi?", "Đó thường là hiện tượng tự nhiên (frosting) của sáp thực vật nguyên chất khi nhiệt độ thay đổi. Nếu hũ bị nứt vỡ khi vận chuyển, Lặng đổi mới miễn phí 100%."],
-  ["Đặt hàng thế nào?", "Chọn mùi, cỡ hũ và số lượng, mở giỏ hàng rồi điền thông tin nhận hàng. Lặng liên hệ xác nhận đơn và phí giao hàng trong ngày."]
+  ["Đặt hàng thế nào?", "Chọn mùi, cỡ hũ và số lượng, mở giỏ hàng rồi điền thông tin nhận hàng. Bạn có thể sao chép đơn hoặc mở thẳng Facebook nhắn cho Lặng."]
 ];
 
 /* ═════════ PHẦN XỬ LÝ HỆ THỐNG ═════════ */
@@ -822,7 +778,6 @@ const money = n => n.toLocaleString("vi-VN") + "đ";
 const priceOf = (p, s) => (p.prices && p.prices[s]) || SIZES[s].price;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Quầng sáng đi theo chuột trên máy tính */
 const cursorAura = $("#cursorAura");
 if (matchMedia("(pointer: fine)").matches && cursorAura) {
   addEventListener("mousemove", e => {
@@ -947,42 +902,28 @@ function sketch(p, size) {
     <g class="draw" mask="url(#${id})">${drawing}</g><g transform="translate(301 ${fy}) scale(${k})">${flame()}</g></svg>`;
 }
 
-/* Nạp ảnh thật cho từng mùi (đúng màu, đúng mùi, đúng cỡ hũ) */
+/* Nạp ảnh thật cho từng mùi (sạch sẽ, không hiện dòng báo lỗi kỹ thuật cho khách) */
 function loadPhoto(el, viewKey) {
   const p = PRODUCTS.find(x => x.id === el.dataset.id);
   const key = viewKey || el.dataset.view || "lon";
   el.dataset.view = key;
 
-  const visualCol = el.parentElement;
-  const dotsWrap = visualCol.querySelector(".gallery-dots");
-  const hintEl = visualCol.querySelector(".photo-hint");
-
+  const dotsWrap = el.parentElement.querySelector(".gallery-dots");
   if (dotsWrap) {
     $$("button", dotsWrap).forEach(b => b.classList.toggle("active", b.dataset.view === key));
   }
 
   const src = p.photos && p.photos[key];
-  if (!src) {
-    el.innerHTML = sketch(p, key);
-    if (hintEl) hintEl.textContent = "";
-    return;
-  }
-
   el.innerHTML = sketch(p, key);
+  if (!src) return;
 
   const img = new Image();
   img.alt = `Nến thơm Lặng — ${p.name}`;
   img.onload = () => {
-    if (el.dataset.view === key) {
-      el.replaceChildren(img);
-      if (hintEl) hintEl.textContent = "";
-    }
+    if (el.dataset.view === key) el.replaceChildren(img);
   };
   img.onerror = () => {
-    if (el.dataset.view === key) {
-      el.innerHTML = sketch(p, key);
-      if (hintEl) hintEl.textContent = `Chưa có ảnh thật — bỏ file vào: ${src}`;
-    }
+    if (el.dataset.view === key) el.innerHTML = sketch(p, key);
   };
   img.src = src;
 }
@@ -1043,7 +984,7 @@ addEventListener("scroll", queue, { passive: true });
 addEventListener("resize", queue);
 $("#skip").addEventListener("click", () => $("#mui-huong").scrollIntoView({ behavior: "smooth" }));
 
-/* ───── Sản phẩm: Hiển thị nối tiếp cả 4 mùi (kéo xuống xem từng mùi) ───── */
+/* ───── Sản phẩm: Hiển thị nối tiếp cả 4 mùi ───── */
 $("#scents").innerHTML = PRODUCTS.map((p, idx) => `
   <article class="panel" id="mui-${p.id}" style="--item-light:${p.light || "#c98a45"}" data-light="${p.light || "#c98a45"}">
     <div class="visual">
@@ -1053,7 +994,6 @@ $("#scents").innerHTML = PRODUCTS.map((p, idx) => `
         <button type="button" data-view="nho">Hũ 100g</button>
         ${p.photos && p.photos.burn ? `<button type="button" data-view="burn">Khi thắp</button>` : ""}
       </div>
-      <div class="photo-hint"></div>
     </div>
     <div class="panel-info">
       <span class="scent-index">Mùi 0${idx + 1} / 0${PRODUCTS.length}</span>
@@ -1083,10 +1023,8 @@ $("#scents").innerHTML = PRODUCTS.map((p, idx) => `
     </div>
   </article>`).join("");
 
-/* Nạp ảnh & tranh cho toàn bộ 4 mùi ngay khi tải trang */
 $$(".frame").forEach(f => loadPhoto(f, "lon"));
 
-/* Tự động đổi màu ánh sáng nền khi cuộn tới từng mùi */
 const lightObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -1098,7 +1036,6 @@ const lightObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: "-35% 0px -35% 0px" });
 $$(".panel").forEach(panel => lightObserver.observe(panel));
 
-/* Chuyển góc ảnh khi bấm nút dưới khung ảnh hoặc đổi cỡ hũ */
 $("#scents").addEventListener("click", e => {
   const gBtn = e.target.closest("[data-gallery] button");
   if (!gBtn) return;
@@ -1123,7 +1060,7 @@ $("#priceTable").innerHTML = `<thead><tr><th scope="col">Mùi hương</th>${Obje
   <tbody>${PRODUCTS.map(p => `<tr><th scope="row">${esc(p.name)}</th>${Object.keys(SIZES).map(k => `<td>${p.soldOut ? "Tạm hết" : `<button type="button" data-add="${p.id}|${k}" aria-label="Thêm ${esc(p.name)} ${SIZES[k].short} vào giỏ">${money(priceOf(p, k))}<b>+</b></button>`}</td>`).join("")}</tr>`).join("")}</tbody>`;
 $("#sizeSpecs").innerHTML = Object.values(SIZES).map(s => `<div><dt>${esc(s.label)} (${s.oz})</dt><dd>${s.burn[0]} – ${s.burn[1]} giờ</dd></div>`).join("");
 
-/* ───── Một phút lặng + Âm thanh lửa cháy lách tách ───── */
+/* ───── Một phút lặng + Tiếng lửa nến ───── */
 const quiet = $("#quiet"), fireSoundBtn = $("#fireSoundBtn");
 let timer, audioCtx = null, crackleTimer = null, noiseNode = null;
 
@@ -1249,7 +1186,7 @@ $("#scents").addEventListener("submit", e => {
   add(f.dataset.id + "|" + size, q); f.elements.qty.value = 1;
 });
 
-/* ───── Đặt hàng ───── */
+/* ───── Đặt hàng: 2 lựa chọn Sao chép đơn hoặc Mở Facebook ───── */
 $("#fPay").innerHTML = SHOP.payments.map(x => `<option>${esc(x)}</option>`).join("");
 $("#orderForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -1283,23 +1220,34 @@ $("#orderForm").addEventListener("submit", async e => {
       if (!res.ok || !out.ok) throw new Error();
       cart = {}; renderCart(); f.reset();
       showDone(`<h3>Lặng đã nhận đơn ${code}</h3><p>Cảm ơn bạn. Shop sẽ liên hệ để xác nhận đơn và phí giao hàng.</p>`);
-    } catch (x) { manual(text, "Chưa gửi được đơn do lỗi kết nối."); }
+    } catch (x) { manual(text, "Hoàn tất thông tin đơn hàng"); }
     btn.disabled = false; btn.textContent = "Đặt hàng";
-  } else manual(text, "Đơn của bạn chưa được gửi đi.");
+  } else manual(text, "Hoàn tất thông tin đơn hàng");
 });
+
 function showDone(html) { $("#cartBody").hidden = true; const d = $("#done"); d.innerHTML = html; d.hidden = false; dlg.scrollTop = 0; }
-function manual(text, why) {
-  showDone(`<h3>${why}</h3><p>Hãy sao chép nội dung dưới đây và gửi cho Lặng qua Zalo hoặc tin nhắn trang mạng xã hội.</p>
+function manual(text, title) {
+  const fbLink = SHOP.facebook || "https://www.facebook.com/";
+  showDone(`<h3>${title}</h3><p>Sao chép nội dung dưới đây và gửi qua tin nhắn Facebook cho Lặng để xác nhận đơn nhé.</p>
     <textarea class="copybox" id="copybox" readonly aria-label="Nội dung đơn hàng"></textarea>
-    <div class="buy-row"><button class="btn solid" type="button" id="copyBtn">Sao chép đơn</button>
-    ${SHOP.zalo ? `<a class="btn" href="${esc(SHOP.zalo)}" target="_blank" rel="noopener">Mở Zalo</a>` : ""}</div>
-    ${SHOP.phone ? `<p>Điện thoại của shop: ${esc(SHOP.phone)}</p>` : ""}
-    <button class="link" type="button" id="backBtn">Quay lại giỏ hàng</button>`);
+    <div class="buy-row">
+      <button class="btn solid" type="button" id="copyBtn">Sao chép đơn</button>
+      <a class="btn" href="${esc(fbLink)}" target="_blank" rel="noopener" id="fbOpenBtn">Mở Facebook</a>
+    </div>
+    ${SHOP.phone ? `<p class="muted" style="margin-top:14px">Điện thoại / Zalo: ${esc(SHOP.phone)}</p>` : ""}
+    <button class="link" type="button" id="backBtn" style="margin-top:10px">Quay lại giỏ hàng</button>`);
+
   $("#copybox").value = text;
-  $("#copyBtn").onclick = () => {
-    const fallback = () => { $("#copybox").select(); toast("Đã bôi đen đơn, hãy bấm sao chép"); };
-    navigator.clipboard ? navigator.clipboard.writeText(text).then(() => toast("Đã sao chép đơn"), fallback) : fallback();
+
+  const copyAction = () => {
+    const fallback = () => { $("#copybox").select(); document.execCommand("copy"); toast("Đã sao chép đơn hàng"); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => toast("Đã sao chép đơn hàng"), fallback);
+    } else fallback();
   };
+
+  $("#copyBtn").onclick = copyAction;
+  $("#fbOpenBtn").onclick = copyAction;
   $("#backBtn").onclick = () => { $("#done").hidden = true; $("#cartBody").hidden = false; };
 }
 
@@ -1324,6 +1272,7 @@ $("#social").innerHTML = SHOP.social.map(s => s.url ? out(s.url, s.name) : `<li>
 $("#contact").innerHTML = [
   SHOP.phone && `<li>Điện thoại: ${esc(SHOP.phone)}</li>`,
   SHOP.zalo && out(SHOP.zalo, "Nhắn Zalo"),
+  SHOP.facebook && out(SHOP.facebook, "Nhắn Facebook"),
   SHOP.email && `<li>${esc(SHOP.email)}</li>`,
   SHOP.address && `<li>${esc(SHOP.address)}</li>`
 ].filter(Boolean).join("");
